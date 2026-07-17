@@ -5,31 +5,35 @@ const services = [
     title: "Tractor Trolley Specialist",
     desc: "We specialize in both repairing old trolleys and manufacturing new ones. From hydraulic systems to heavy-duty axle repairs, we ensure your trolley is built for the toughest jobs.",
     details: ["Hydraulic Jack Repair", "Axle & Hub Maintenance", "Reinforced Bed Fabrication", "Custom Side Panels"],
-    icon: "🚜"
+    icon: "🚜",
+    image: "https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?q=80&w=2070"
   },
   {
     title: "Lathe Machine Precision",
     desc: "Our master technician uses precision lathe machines for threading (Chhudiya) and creating custom metal parts that are hard to find in the market.",
     details: ["Internal & External Threading", "Bushing & Shaft Repair", "Custom Nut-Bolt Fabrication", "Precision Boring"],
-    icon: "⚙️"
+    icon: "⚙️",
+    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=2070"
   },
   {
     title: "Gas Cutting & Heavy Fabrication",
     desc: "High-precision gas cutting for thick metal plates. We also fabricate heavy metal sheds and industrial structures designed for long-term durability.",
     details: ["CNC-like Manual Precision", "Heavy Plate Cutting", "Industrial Shed Design", "Structural Steel Welding"],
-    icon: "🔥"
+    icon: "🔥",
+    image: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=2070"
   },
   {
     title: "Legacy Machine Restoration",
     desc: "If no one else can fix your old machinery, we can. Our technician has decades of experience in 'Desi Jugaad' combined with technical mastery to revive dead machines.",
     details: ["Old Machine Overhauling", "Custom Part Adaptation", "Structural Integrity Fixes", "Mechanism Optimization"],
-    icon: "🛠️"
+    icon: "🛠️",
+    image: "https://images.unsplash.com/photo-1534224039826-c7a0dea0e66a?q=80&w=2070"
   }
 ];
 
 export default function ServicesPage() {
   return (
-    <div className="bg-white dark:bg-brand-dark min-h-screen pb-24">
+    <div className="bg-brand-dark min-h-screen pb-24">
       <div className="bg-brand-dark py-32 md:py-48 text-center relative overflow-hidden">
         {/* Glow background for services */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full glow-bg blur-[120px] opacity-20" />
@@ -59,8 +63,15 @@ export default function ServicesPage() {
                   ))}
                 </div>
               </div>
-              <div className="lg:w-1/2 bg-gray-100 dark:bg-brand-charcoal h-[400px] w-full rounded-2xl flex items-center justify-center border-2 border-dashed border-gray-300 dark:border-white/10">
-                <span className="text-gray-400 uppercase font-black tracking-widest text-2xl">Service Image Placeholder</span>
+              
+              {/* Image Container with Hover Zoom Effects */}
+              <div className="lg:w-1/2 w-full h-[400px] rounded-3xl overflow-hidden shadow-2xl relative group border border-white/5">
+                <img 
+                  src={service.image} 
+                  alt={service.title} 
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 pointer-events-none"
+                />
+                <div className="absolute inset-0 bg-brand-orange/10 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
             </div>
           ))}
