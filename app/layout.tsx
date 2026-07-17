@@ -18,13 +18,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Welding Experts | Master Tractor Trolley Repair & Lathe Engineering",
-  description: "Advanced industrial welding, precision lathe machine threading (chhudiya dalna), and heavy-duty tractor trolley manufacturing. 20+ years of technical mastery.",
-  keywords: ["Welding Expert", "Tractor Trolley Repair", "Lathe Machine Threading", "Chhudiya Dalna", "Gas Cutting", "Metal Shed Fabrication", "Best Welder Punjab", "Industrial Fabrication"],
-  authors: [{ name: "Welding Experts Team" }],
+  title: "Vishwakarma Welding Works | Master Tractor Trolley Repair & Lathe Engineering",
+  description: "Professional industrial welding, precision lathe machine threading (chhudiya dalna), and heavy-duty tractor trolley manufacturing. Jagadhri, Haryana.",
+  keywords: ["Vishwakarma Welding Works", "Welding Expert Haryana", "Tractor Trolley Repair", "Lathe Machine Threading", "Chhudiya Dalna Jagadhri", "Gas Cutting", "Metal Shed Fabrication Jagadhri", "Industrial Fabrication"],
+  authors: [{ name: "Vishwakarma Welding Team" }],
   openGraph: {
-    title: "Welding Experts | The Technician's Touch",
-    description: "If others can't fix it, we will. Expert repairs and custom metal products.",
+    title: "Vishwakarma Welding Works | Strong Work. Smart Solutions.",
+    description: "If others can't fix it, we will. Expert repairs and custom metal products in Jagadhri, Haryana.",
     images: ["/og-image.jpg"],
   },
   robots: "index, follow",

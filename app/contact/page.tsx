@@ -111,7 +111,8 @@ export default function ContactPage() {
               </div>
               <div>
                 <p className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-2">Voice Signal</p>
-                <p className="text-3xl font-black text-white">+91 98765 43210</p>
+                <p className="text-2xl sm:text-3xl font-black text-white leading-tight">+91 97289 45473</p>
+                <p className="text-2xl sm:text-3xl font-black text-white leading-tight">+91 99926 45473</p>
               </div>
             </div>
 
@@ -124,13 +125,13 @@ export default function ContactPage() {
               </div>
               <div>
                 <p className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-2">Workshop Coordinates</p>
-                <p className="text-2xl font-black text-white">Main Industrial Zone, Sector 7</p>
+                <p className="text-xl font-black text-white leading-relaxed">Bhagwangarh, Ganga Nagar Colony, Jagadhri, Haryana 135003</p>
               </div>
             </div>
 
             <div className="flex-grow rounded-[3rem] overflow-hidden grayscale hover:grayscale-0 transition-all duration-1000 border-4 border-white/5 h-[400px]">
               <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3430.72591604555!2d76.68831177626926!3d30.712028686018315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fee6134265537%3A0x89299406f8510f2d!2sIndustrial%20Area%20Phase%201%2C%20Chandigarh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13788.196349386345!2d77.29424855427187!3d30.164319409893738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ef9bd26fb8a2d%3A0x6e8e89f81f1b6238!2sBhagwan+Garh%2C+Jagadhri%2C+Haryana+135003!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" 
                 className="w-full h-full border-0"
                 allowFullScreen={true}
                 loading="lazy"

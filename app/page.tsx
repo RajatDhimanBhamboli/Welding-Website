@@ -1,51 +1,117 @@
+"use client";
+
 import Hero from "@/components/Hero";
 import Link from "next/link";
+import VisitingCard from "@/components/VisitingCard";
+import TiltCard from "@/components/TiltCard";
+import { useState } from "react";
 
 export default function Home() {
+  const [cardType, setCardType] = useState<"digital" | "scan">("digital");
+
   const bentoServices = [
     {
       title: "Tractor Trolley Expert",
-      desc: "Old to New. Structural reinforcement for heavy loads.",
+      desc: "Old to New. Structural reinforcement for heavy agricultural loads.",
       icon: "🚜",
       size: "col-span-2 row-span-2",
-      color: "from-brand-orange/20 to-brand-orange/5"
+      color: "from-brand-orange/20 to-brand-orange/5",
+      bgImage: "https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?q=80&w=2070"
     },
     {
       title: "Lathe Precision",
-      desc: "Chhudiya & Custom Parts.",
+      desc: "Chhudiya cutting & custom machine components.",
       icon: "⚙️",
       size: "col-span-2 row-span-1",
-      color: "from-blue-500/10 to-transparent"
+      color: "from-amber-500/10 to-transparent",
+      bgImage: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=2070"
     },
     {
       title: "Gas Cutting",
-      desc: "Industrial Accuracy.",
+      desc: "Industrial grade sheet and plate accuracy.",
       icon: "🔥",
       size: "col-span-1 row-span-1",
-      color: "from-red-500/10 to-transparent"
+      color: "from-red-500/10 to-transparent",
+      bgImage: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=2070"
     },
     {
       title: "Metal Sheds",
-      desc: "Unbreakable Structures.",
+      desc: "Heavy structural fabrication built for generations.",
       icon: "🏗️",
       size: "col-span-1 row-span-1",
-      color: "from-emerald-500/10 to-transparent"
+      color: "from-emerald-500/10 to-transparent",
+      bgImage: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=2069"
     }
   ];
 
   return (
-    <div className="flex flex-col bg-brand-dark">
+    <div className="flex flex-col bg-brand-dark overflow-hidden">
       <Hero />
 
+      {/* Infinite Industrial Marquee Banner */}
+      <div className="w-full bg-brand-orange py-4 overflow-hidden relative border-y border-white/10 z-20">
+        <div className="animate-marquee flex gap-12 whitespace-nowrap text-white font-black text-sm uppercase tracking-[0.2em]">
+          <span>★ VISHWAKARMA WELDING WORKS</span>
+          <span>★ TRACTOR TROLLEY EXPERTS</span>
+          <span>★ PRECISION LATHE ENGINEERING (CHHUDIYA)</span>
+          <span>★ DESI JUGAAD INNOVATION</span>
+          <span>★ GAS CUTTING & HEAVY FABRICATION</span>
+          <span>★ INDUSTRIAL SHED SPECIALISTS</span>
+          {/* Duplicate for loop */}
+          <span>★ VISHWAKARMA WELDING WORKS</span>
+          <span>★ TRACTOR TROLLEY EXPERTS</span>
+          <span>★ PRECISION LATHE ENGINEERING (CHHUDIYA)</span>
+          <span>★ DESI JUGAAD INNOVATION</span>
+          <span>★ GAS CUTTING & HEAVY FABRICATION</span>
+          <span>★ INDUSTRIAL SHED SPECIALISTS</span>
+        </div>
+      </div>
+
+      {/* Digital Visiting Card Showcase */}
+      <section className="py-24 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <span className="text-amber-500 font-black tracking-widest uppercase text-xs">Direct Verification</span>
+            <h2 className="text-4xl md:text-6xl font-black text-white mt-4 uppercase tracking-tighter">
+              VISITING CARD PORTFOLIO
+            </h2>
+            <p className="text-gray-400 max-w-xl mx-auto mt-4 text-sm font-medium">
+              Save our official contact coordinates. Tap the toggle below to switch between the modern interactive card and the original physical visiting card image.
+            </p>
+          </div>
+
+          {/* Toggle Tab Buttons */}
+          <div className="flex justify-center gap-4 mb-16 relative z-30">
+            <button 
+              onClick={() => setCardType("digital")}
+              className={`px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all hover:scale-105 ${cardType === "digital" ? "bg-gradient-to-r from-amber-400 to-amber-600 text-brand-dark shadow-lg shadow-amber-500/25" : "bg-white/5 text-gray-400 hover:text-white border border-white/5"}`}
+            >
+              Interactive Card
+            </button>
+            <button 
+              onClick={() => setCardType("scan")}
+              className={`px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all hover:scale-105 ${cardType === "scan" ? "bg-gradient-to-r from-amber-400 to-amber-600 text-brand-dark shadow-lg shadow-amber-500/25" : "bg-white/5 text-gray-400 hover:text-white border border-white/5"}`}
+            >
+              Original Card Scan
+            </button>
+          </div>
+
+          {/* Dynamic Switch Display */}
+          <div className="min-h-[500px] flex items-center justify-center transition-all duration-500 animate-in fade-in">
+            {cardType === "digital" ? <VisitingCard /> : <TiltCard />}
+          </div>
+        </div>
+      </section>
+
       {/* Services Bento Grid */}
-      <section className="py-32 relative overflow-hidden">
+      <section className="py-32 relative overflow-hidden border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
               <h2 className="text-brand-orange font-black tracking-[0.2em] uppercase text-sm mb-4">Service Capabilities</h2>
               <p className="text-5xl md:text-7xl font-black text-white tracking-tighter">ENGINEERED <br /><span className="text-gray-700">TO LAST.</span></p>
             </div>
-            <Link href="/services" className="px-8 py-4 glass text-white font-black rounded-2xl hover:bg-white/10 transition-all uppercase text-sm tracking-widest">
+            <Link href="/services" className="px-8 py-4 glass text-white font-black rounded-2xl hover:bg-white/10 transition-all uppercase text-sm tracking-widest hover:border-amber-500/50">
               See All Expertise
             </Link>
           </div>
@@ -54,13 +120,20 @@ export default function Home() {
             {bentoServices.map((service, idx) => (
               <div 
                 key={idx} 
-                className={`${service.size} glass rounded-[2.5rem] p-8 flex flex-col justify-between group hover:border-brand-orange/50 transition-all duration-500 relative overflow-hidden`}
+                className={`${service.size} glass rounded-[2.5rem] p-8 flex flex-col justify-between group hover:border-amber-500/50 transition-all duration-500 relative overflow-hidden`}
               >
-                <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+                {/* Low Opacity Industrial Image Overlay */}
+                <div 
+                  className="absolute inset-0 bg-cover bg-center opacity-10 group-hover:opacity-30 group-hover:scale-105 transition-all duration-700 pointer-events-none"
+                  style={{ backgroundImage: `url(${service.bgImage})` }}
+                />
+                
+                {/* Gradient Color Overlay */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
                 
                 <div className="relative z-10 flex justify-between items-start">
                   <div className="text-5xl">{service.icon}</div>
-                  <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-brand-orange transition-colors">
+                  <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-amber-500 transition-colors">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>
@@ -68,8 +141,8 @@ export default function Home() {
                 </div>
 
                 <div className="relative z-10">
-                  <h3 className="text-2xl font-black text-white mb-2">{service.title}</h3>
-                  <p className="text-gray-400 font-medium">{service.desc}</p>
+                  <h3 className="text-2xl font-black text-white mb-2 uppercase tracking-tighter group-hover:text-amber-500 transition-colors">{service.title}</h3>
+                  <p className="text-gray-400 font-medium text-sm leading-relaxed">{service.desc}</p>
                 </div>
               </div>
             ))}
@@ -83,22 +156,22 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row items-center gap-20">
             <div className="lg:w-1/2">
               <div className="relative">
-                <div className="absolute -top-10 -left-10 w-64 h-64 bg-brand-orange/10 rounded-full blur-[80px]" />
+                <div className="absolute -top-10 -left-10 w-64 h-64 bg-amber-500/10 rounded-full blur-[80px]" />
                 <div className="relative rounded-[3rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)]">
                   <img 
                     src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=2070&auto=format&fit=crop" 
-                    alt="Master Technician" 
+                    alt="Master Welder" 
                     className="w-full h-[600px] object-cover scale-110 hover:scale-100 transition-transform duration-1000"
                   />
-                  <div className="absolute inset-0 bg-brand-orange/10 mix-blend-overlay" />
+                  <div className="absolute inset-0 bg-amber-500/10 mix-blend-overlay" />
                 </div>
               </div>
             </div>
             <div className="lg:w-1/2">
-              <span className="text-brand-orange font-black tracking-widest uppercase text-xs">Unmatched Expertise</span>
+              <span className="text-brand-orange font-black tracking-widest uppercase text-xs">DESI TECHNICAL MASTERY</span>
               <h3 className="text-5xl md:text-7xl font-black leading-[1.1] mt-4 mb-8">WHERE PRECISION <br /> MEETS <span className="italic text-gray-300">PASSION.</span></h3>
               <p className="text-xl text-gray-600 mb-10 leading-relaxed font-medium">
-                Our technician doesn't just weld metal; he solves problems that baffle modern engineers. With 20+ years of hand-on experience, we specialize in "Desi Innovation" and "Precision Restoration."
+                At Vishwakarma Welding Works, our master technician doesn't just weld metal; he solves complex load and threading challenges with absolute precision. With 24+ years of hands-on experience, we specialize in heavy-duty repairs and design innovations.
               </p>
               
               <div className="space-y-6 mb-12">
@@ -106,16 +179,16 @@ export default function Home() {
                   "Specialist in Tractor-Trolley Structural Physics",
                   "Master of Precision Lathe Threading (Chhudiya)",
                   "Expert in Heavy-Duty Hydraulic Systems",
-                  "Legacy Machinery Restoration Expert"
+                  "Legacy Industrial Machinery Restoration"
                 ].map((text, i) => (
                   <div key={i} className="flex items-center gap-4 group">
-                    <div className="w-10 h-10 rounded-full bg-brand-dark text-white flex items-center justify-center font-black group-hover:bg-brand-orange transition-colors">0{i+1}</div>
-                    <p className="text-lg font-bold">{text}</p>
+                    <div className="w-10 h-10 rounded-full bg-brand-dark text-white flex items-center justify-center font-black group-hover:bg-amber-500 transition-colors">0{i+1}</div>
+                    <p className="text-lg font-bold text-brand-charcoal">{text}</p>
                   </div>
                 ))}
               </div>
 
-              <Link href="/contact" className="inline-flex items-center gap-4 px-10 py-5 bg-brand-dark text-white rounded-2xl font-black text-lg hover:bg-brand-orange transition-all shadow-2xl">
+              <Link href="/contact" className="inline-flex items-center gap-4 px-10 py-5 bg-brand-dark text-white rounded-2xl font-black text-lg hover:bg-amber-500 transition-all shadow-2xl">
                 Consult the Expert
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -136,7 +209,7 @@ export default function Home() {
             </div>
             <Link href="/shop" className="group flex items-center gap-4 text-white font-black text-lg">
               Visit the Shop
-              <div className="w-14 h-14 rounded-full border-2 border-white/20 flex items-center justify-center group-hover:border-brand-orange group-hover:bg-brand-orange transition-all">
+              <div className="w-14 h-14 rounded-full border-2 border-white/20 flex items-center justify-center group-hover:border-amber-500 group-hover:bg-amber-500 transition-all">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
@@ -146,7 +219,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {/* Premium Product Card 1 */}
-            <div className="group relative rounded-[3rem] overflow-hidden bg-white/5 border border-white/10 p-4 transition-all hover:border-brand-orange/50">
+            <div className="group relative rounded-[3rem] overflow-hidden bg-white/5 border border-white/10 p-4 transition-all hover:border-amber-500/50">
               <div className="relative rounded-[2.5rem] overflow-hidden h-[500px]">
                 <img src="https://images.unsplash.com/photo-1558981403-c5f91cbba527?q=80&w=2070&auto=format&fit=crop" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Bike Box" />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-90" />
@@ -160,8 +233,8 @@ export default function Home() {
                   Indestructible steel fabrication for heavy-duty storage. Custom built for your bike's chassis with aerodynamic precision.
                 </p>
                 <div className="flex items-center justify-between">
-                  <span className="text-4xl font-black text-brand-orange">₹2,499</span>
-                  <Link href="/shop" className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center hover:bg-brand-orange transition-colors group/btn">
+                  <span className="text-4xl font-black text-amber-500">₹2,499</span>
+                  <Link href="/shop" className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center hover:bg-amber-500 transition-colors group/btn shadow-xl">
                     <svg className="w-8 h-8 text-brand-dark group-hover/btn:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M12 4v16m8-8H4" />
                     </svg>
@@ -171,7 +244,7 @@ export default function Home() {
             </div>
 
             {/* Premium Product Card 2 */}
-            <div className="group relative rounded-[3rem] overflow-hidden bg-white/5 border border-white/10 p-4 transition-all hover:border-brand-orange/50 mt-12 md:mt-24">
+            <div className="group relative rounded-[3rem] overflow-hidden bg-white/5 border border-white/10 p-4 transition-all hover:border-amber-500/50 mt-12 md:mt-24">
               <div className="relative rounded-[2.5rem] overflow-hidden h-[500px]">
                 <img src="https://images.unsplash.com/photo-1505691723518-36a5ac3be353?q=80&w=2070&auto=format&fit=crop" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Desi Bed" />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-90" />
@@ -185,8 +258,8 @@ export default function Home() {
                   The legendary Manja, reimagined with structural steel. Unbreakable, comfortable, and designed to last generations.
                 </p>
                 <div className="flex items-center justify-between">
-                  <span className="text-4xl font-black text-brand-orange">₹4,999</span>
-                  <Link href="/shop" className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center hover:bg-brand-orange transition-colors group/btn">
+                  <span className="text-4xl font-black text-amber-500">₹4,999</span>
+                  <Link href="/shop" className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center hover:bg-amber-500 transition-colors group/btn shadow-xl">
                     <svg className="w-8 h-8 text-brand-dark group-hover/btn:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M12 4v16m8-8H4" />
                     </svg>
@@ -199,7 +272,7 @@ export default function Home() {
       </section>
 
       {/* Trust Quote Section */}
-      <section className="py-40 bg-brand-orange relative overflow-hidden">
+      <section className="py-40 bg-gradient-to-r from-amber-500 to-amber-600 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full opacity-10 flex items-center justify-center">
           <span className="text-[20rem] font-black text-white select-none italic">EXPERTISE</span>
         </div>

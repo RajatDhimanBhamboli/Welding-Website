@@ -1,7 +1,7 @@
 "use client";
 
 export default function WhatsAppButton() {
-  const phoneNumber = "919876543210"; // Replace with actual number
+  const phoneNumber = "919992645473"; // Real phone number from visiting card
   const message = "Hello! I am interested in your welding and repair services.";
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 

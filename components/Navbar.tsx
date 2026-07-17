@@ -35,15 +35,15 @@ export default function Navbar() {
           
           <div className="flex items-center">
             <Link href="/" className="group flex items-center gap-3">
-              <div className="relative w-11 h-11 bg-brand-orange rounded-xl flex items-center justify-center spark-glow group-hover:rotate-[360deg] transition-transform duration-700">
-                <span className="text-white font-black text-2xl tracking-tighter">W</span>
+              <div className="relative w-11 h-11 bg-gradient-to-br from-amber-400 to-amber-600 rounded-xl flex items-center justify-center spark-glow group-hover:rotate-[360deg] transition-transform duration-700">
+                <span className="text-brand-dark font-black text-2xl tracking-tighter">VW</span>
                 <div className="absolute inset-0 bg-white/20 rounded-xl animate-pulse" />
               </div>
               <div className="flex flex-col">
-                <span className="text-xl font-black tracking-tighter text-white uppercase leading-none">
-                  Welding<span className="text-brand-orange">Experts</span>
+                <span className="text-sm sm:text-base font-black tracking-tighter text-white uppercase leading-none">
+                  Vishwakarma <span className="text-amber-500">Welding</span>
                 </span>
-                <span className="text-[8px] font-black tracking-[0.4em] text-gray-500 uppercase mt-1">Industrial Mastery</span>
+                <span className="text-[6px] font-black tracking-[0.2em] text-gray-500 uppercase mt-1">Workspace • Innovate • Build • Solve</span>
               </div>
             </Link>
           </div>

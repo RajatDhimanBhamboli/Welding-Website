@@ -1,10 +1,12 @@
 import Link from "next/link";
+import SparkParticles from "./SparkParticles";
 
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-brand-dark">
       {/* Background Glows - Fixed to Viewport Top */}
       <div className="absolute inset-0 z-0">
+        <SparkParticles />
         <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_0%,rgba(255,95,0,0.15)_0%,transparent_70%)]" />
         <div className="absolute -top-[10%] -left-[10%] w-[60%] h-[60%] glow-bg blur-[120px] rounded-full opacity-30" />
         <div className="absolute -top-[10%] -right-[10%] w-[60%] h-[60%] glow-bg blur-[120px] rounded-full opacity-20" />
@@ -16,19 +18,19 @@ export default function Hero() {
       {/* Content - Pushed down to clear Navbar */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-32 md:mt-40">
         <div className="animate-float">
-          <span className="inline-block py-2 px-6 rounded-full glass text-brand-orange text-xs font-black tracking-[0.3em] uppercase mb-8 border border-brand-orange/30 spark-glow">
-            Est. 2000 | The Technician's Touch
+          <span className="inline-block py-2 px-6 rounded-full glass text-amber-500 text-xs font-black tracking-[0.3em] uppercase mb-8 border border-amber-500/30 spark-glow">
+            Est. 2000 | Vishwakarma Welding Works
           </span>
         </div>
         
-        <h1 className="text-6xl md:text-9xl font-black text-white leading-[0.9] tracking-tighter mb-8">
+        <h1 className="text-6xl md:text-9xl font-black text-white leading-[0.9] tracking-tighter mb-8 uppercase">
           WE WELD THE <br />
-          <span className="text-gradient">IMPOSSIBLE.</span>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-500 to-brand-orange">IMPOSSIBLE.</span>
         </h1>
         
         <p className="max-w-2xl mx-auto text-lg md:text-xl text-gray-400 font-medium leading-relaxed mb-12">
-          From heavy-duty tractor trolleys to precision lathe engineering. 
-          When others say "it can't be fixed," we say <span className="text-white italic underline decoration-brand-orange decoration-4">"watch us."</span>
+          From heavy-duty tractor trolleys to precision lathe engineering (Chhudiya). 
+          When others say "it can't be fixed," we say <span className="text-white italic underline decoration-amber-500 decoration-4">"watch us."</span>
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
