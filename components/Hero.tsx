@@ -1,5 +1,46 @@
+"use client";
+
 import Link from "next/link";
 import SparkParticles from "./SparkParticles";
+import { useState, useEffect } from "react";
+
+// Animated Stat Card Component
+function StatCard({ label, targetNum, suffix }: { label: string; targetNum: number; suffix: string }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let start = 0;
+    const end = targetNum;
+    if (start === end) return;
+
+    // Animate over 2 seconds (120 frames at 60fps)
+    const duration = 2000;
+    const frameRate = 1000 / 60; // ~16ms
+    const totalFrames = duration / frameRate;
+    const increment = end / totalFrames;
+
+    const timer = setInterval(() => {
+      start += increment;
+      if (start >= end) {
+        setCount(end);
+        clearInterval(timer);
+      } else {
+        setCount(Math.floor(start));
+      }
+    }, frameRate);
+
+    return () => clearInterval(timer);
+  }, [targetNum]);
+
+  return (
+    <div className="glass p-6 rounded-2xl border border-white/5 group hover:border-amber-500/50 hover:-translate-y-1.5 transition-all duration-500 shadow-md">
+      <p className="text-3xl sm:text-4xl font-black text-white mb-1 group-hover:text-amber-500 transition-colors">
+        {count}{suffix}
+      </p>
+      <p className="text-[9px] sm:text-[10px] text-gray-500 uppercase font-black tracking-widest">{label}</p>
+    </div>
+  );
+}
 
 export default function Hero() {
   return (
@@ -55,19 +96,12 @@ export default function Hero() {
           </Link>
         </div>
 
-        {/* Floating Stats */}
+        {/* Floating Stats with count-up animations */}
         <div className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
-          {[
-            { label: "Years Experience", value: "24+" },
-            { label: "Repairs Done", value: "12k+" },
-            { label: "Products Sold", value: "500+" },
-            { label: "Customer Trust", value: "100%" }
-          ].map((stat, i) => (
-            <div key={i} className="glass p-6 rounded-2xl border-white/5 group hover:border-brand-orange/50 transition-colors">
-              <p className="text-3xl font-black text-white mb-1 group-hover:text-brand-orange transition-colors">{stat.value}</p>
-              <p className="text-[10px] text-gray-500 uppercase font-black tracking-widest">{stat.label}</p>
-            </div>
-          ))}
+          <StatCard label="Years Experience" targetNum={24} suffix="+" />
+          <StatCard label="Repairs Done" targetNum={12} suffix="k+" />
+          <StatCard label="Products Sold" targetNum={500} suffix="+" />
+          <StatCard label="Customer Trust" targetNum={100} suffix="%" />
         </div>
       </div>
       
