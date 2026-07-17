@@ -4,7 +4,7 @@ export default function VisitingCard() {
   return (
     <div className="w-full max-w-4xl mx-auto p-1">
       {/* Outer Card with Gold Glow Border */}
-      <div className="relative rounded-[2.5rem] overflow-hidden bg-brand-charcoal border-2 border-amber-500/30 hover:border-amber-500/60 transition-all duration-700 shadow-[0_20px_50px_rgba(251,191,36,0.15)] hover:shadow-[0_25px_60px_rgba(251,191,36,0.25)] group">
+      <div className="relative rounded-[1.5rem] sm:rounded-[2.5rem] overflow-hidden bg-brand-charcoal border border-amber-500/20 sm:border-2 sm:border-amber-500/30 hover:border-amber-500/60 transition-all duration-700 shadow-[0_20px_50px_rgba(251,191,36,0.15)] hover:shadow-[0_25px_60px_rgba(251,191,36,0.25)] group">
         
         {/* Card Background Patterns */}
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] pointer-events-none" />
@@ -12,36 +12,36 @@ export default function VisitingCard() {
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-tr from-brand-orange/10 to-transparent blur-3xl rounded-full pointer-events-none" />
 
         {/* Card Inner Content */}
-        <div className="p-8 sm:p-12 relative z-10">
+        <div className="p-4 sm:p-8 lg:p-12 relative z-10">
           
           {/* Slogan Banner */}
           <div className="text-center mb-10 border-b border-white/10 pb-6">
-            <span className="text-amber-500 font-black tracking-widest text-[10px] sm:text-xs uppercase">
-              || विश्वकर्म हमारी, काम हमारा, समाधान आपका ||
+            <span className="text-amber-500 font-black tracking-widest text-[8px] sm:text-xs uppercase">
+              || विश्वकर्मा हमारी, काम हमारा, समाधान आपका ||
             </span>
           </div>
 
           {/* Main Logo & Name Header */}
-          <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-8 mb-12">
+          <div className="flex flex-col lg:flex-row justify-between items-center lg:items-start gap-8 mb-12">
             
             {/* Logo + Title block */}
-            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+            <div className="flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-left">
               {/* Gold Gear VW Logo */}
-              <div className="relative w-20 h-20 bg-gradient-to-br from-amber-400 to-amber-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:rotate-[360deg] transition-transform duration-1000">
-                <span className="text-brand-dark font-black text-3xl tracking-tighter">VW</span>
-                <div className="absolute inset-2 border-2 border-brand-dark/20 rounded-xl" />
+              <div className="relative w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-amber-400 to-amber-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:rotate-[360deg] transition-transform duration-1000 flex-shrink-0">
+                <span className="text-brand-dark font-black text-2xl sm:text-3xl tracking-tighter">VW</span>
+                <div className="absolute inset-2 border border-brand-dark/20 rounded-xl" />
                 <div className="absolute -inset-1 border border-amber-500/50 rounded-2xl animate-pulse" />
               </div>
               
-              <div>
-                <h2 className="text-3xl sm:text-5xl font-black tracking-tighter text-white uppercase leading-none">
+              <div className="flex-grow">
+                <h2 className="text-[20px] min-[360px]:text-2xl sm:text-4xl lg:text-5xl font-black tracking-tighter text-white uppercase leading-none">
                   VISHWAKARMA <br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600 font-extrabold">
                     WELDING WORKS
                   </span>
                 </h2>
-                <div className="flex items-center gap-2 mt-4 justify-center sm:justify-start">
-                  <span className="text-[9px] font-black tracking-[0.3em] text-gray-400 uppercase">
+                <div className="flex items-center gap-2 mt-4 justify-center md:justify-start">
+                  <span className="text-[7px] min-[360px]:text-[8px] sm:text-[9px] font-black tracking-[0.2em] sm:tracking-[0.3em] text-gray-400 uppercase">
                     WORKSPACE • INNOVATE • BUILD • SOLVE
                   </span>
                 </div>
@@ -65,7 +65,7 @@ export default function VisitingCard() {
           </div>
 
           {/* Main Details Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 border-t border-white/10 pt-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 border-t border-white/10 pt-10">
             
             {/* Left: Key Focus Badges */}
             <div className="space-y-4">
@@ -157,8 +157,8 @@ export default function VisitingCard() {
           </div>
 
           {/* Footer Text */}
-          <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
-            <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">
+          <div className="mt-12 pt-6 border-t border-white/10 flex flex-col lg:flex-row justify-between items-center gap-4 text-center lg:text-left">
+            <span className="text-[8px] sm:text-[10px] font-black text-gray-500 uppercase tracking-widest">
               Quality Work • Skilled Workers • Technical Expertise • On-time Delivery
             </span>
             <span className="text-xs font-black text-amber-500 tracking-wider">

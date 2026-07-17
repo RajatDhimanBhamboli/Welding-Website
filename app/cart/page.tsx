@@ -28,13 +28,13 @@ export default function CartPage() {
           {/* Cart Items */}
           <div className="lg:w-2/3 space-y-6">
             {cart.map((item) => (
-              <div key={item.id} className="bg-white dark:bg-brand-charcoal p-6 rounded-xl flex items-center gap-6 shadow-sm border border-gray-100 dark:border-white/5">
-                <img src={item.image} alt={item.name} className="w-24 h-24 object-cover rounded-lg" />
-                <div className="flex-grow">
+              <div key={item.id} className="bg-white dark:bg-brand-charcoal p-4 sm:p-6 rounded-xl flex flex-col sm:flex-row items-center gap-4 sm:gap-6 shadow-sm border border-gray-100 dark:border-white/5 text-center sm:text-left">
+                <img src={item.image} alt={item.name} className="w-24 h-24 object-cover rounded-lg flex-shrink-0" />
+                <div className="flex-grow w-full sm:w-auto">
                   <h3 className="text-xl font-bold text-brand-charcoal dark:text-white">{item.name}</h3>
                   <p className="text-brand-orange font-bold mt-1">₹{item.price}</p>
                 </div>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-4 mt-2 sm:mt-0">
                   <div className="flex items-center border border-gray-200 dark:border-white/10 rounded-lg overflow-hidden">
                     <button 
                       onClick={() => updateQuantity(item.id, item.quantity - 1)}
@@ -61,7 +61,7 @@ export default function CartPage() {
 
           {/* Summary */}
           <div className="lg:w-1/3">
-            <div className="bg-white dark:bg-brand-charcoal p-8 rounded-xl shadow-lg border border-gray-100 dark:border-white/5 sticky top-24">
+            <div className="bg-white dark:bg-brand-charcoal p-6 sm:p-8 rounded-xl shadow-lg border border-gray-100 dark:border-white/5 sticky top-24">
               <h3 className="text-2xl font-bold text-brand-charcoal dark:text-white mb-6">Order Summary</h3>
               <div className="space-y-4 mb-8">
                 <div className="flex justify-between text-gray-500">
@@ -81,7 +81,7 @@ export default function CartPage() {
                 Proceed to Checkout
               </button>
               <p className="mt-4 text-center text-xs text-gray-400">
-                Secure checkout powered by WeldingExperts
+                Secure checkout powered by Vishwakarma Welding Works
               </p>
             </div>
           </div>

@@ -33,7 +33,7 @@ function StatCard({ label, targetNum, suffix }: { label: string; targetNum: numb
   }, [targetNum]);
 
   return (
-    <div className="glass p-6 rounded-2xl border border-white/5 group hover:border-amber-500/50 hover:-translate-y-1.5 transition-all duration-500 shadow-md">
+    <div className="glass p-4 sm:p-6 rounded-2xl border border-white/5 group hover:border-amber-500/50 hover:-translate-y-1.5 transition-all duration-500 shadow-md">
       <p className="text-3xl sm:text-4xl font-black text-white mb-1 group-hover:text-amber-500 transition-colors">
         {count}{suffix}
       </p>
@@ -64,7 +64,7 @@ export default function Hero() {
           </span>
         </div>
         
-        <h1 className="text-6xl md:text-9xl font-black text-white leading-[0.9] tracking-tighter mb-8 uppercase">
+        <h1 className="text-4xl min-[360px]:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-white leading-[0.9] tracking-tighter mb-8 uppercase">
           WE WELD THE <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-500 to-brand-orange">IMPOSSIBLE.</span>
         </h1>
@@ -97,7 +97,7 @@ export default function Hero() {
         </div>
 
         {/* Floating Stats with count-up animations */}
-        <div className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+        <div className="mt-24 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto">
           <StatCard label="Years Experience" targetNum={24} suffix="+" />
           <StatCard label="Repairs Done" targetNum={12} suffix="k+" />
           <StatCard label="Products Sold" targetNum={500} suffix="+" />

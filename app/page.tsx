@@ -14,7 +14,7 @@ export default function Home() {
       title: "Tractor Trolley Expert",
       desc: "Old to New. Structural reinforcement for heavy agricultural loads.",
       icon: "🚜",
-      size: "col-span-2 row-span-2",
+      size: "col-span-1 md:col-span-2 row-span-2",
       color: "from-brand-orange/20 to-brand-orange/5",
       bgImage: "https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?q=80&w=2070"
     },
@@ -22,7 +22,7 @@ export default function Home() {
       title: "Lathe Precision",
       desc: "Chhudiya cutting & custom machine components.",
       icon: "⚙️",
-      size: "col-span-2 row-span-1",
+      size: "col-span-1 md:col-span-2 row-span-1",
       color: "from-amber-500/10 to-transparent",
       bgImage: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=2070"
     },

@@ -39,7 +39,7 @@ export default function ServicesPage() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full glow-bg blur-[120px] opacity-20" />
         
         <div className="max-w-4xl mx-auto px-4 relative z-10 mt-12 md:mt-20">
-          <h1 className="text-4xl md:text-7xl font-black text-white mb-6 uppercase tracking-tighter italic">Technical <span className="text-brand-orange">Mastery</span></h1>
+          <h1 className="text-3xl sm:text-5xl md:text-7xl font-black text-white mb-6 uppercase tracking-tighter italic">Technical <span className="text-brand-orange">Mastery</span></h1>
           <p className="text-xl text-gray-400">Decades of experience in welding, fabrication, and precision engineering.</p>
         </div>
       </div>
@@ -65,7 +65,7 @@ export default function ServicesPage() {
               </div>
               
               {/* Image Container with Hover Zoom Effects */}
-              <div className="lg:w-1/2 w-full h-[400px] rounded-3xl overflow-hidden shadow-2xl relative group border border-white/5">
+              <div className="lg:w-1/2 w-full h-[250px] sm:h-[350px] lg:h-[400px] rounded-3xl overflow-hidden shadow-2xl relative group border border-white/5">
                 <img 
                   src={service.image} 
                   alt={service.title} 

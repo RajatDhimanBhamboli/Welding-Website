@@ -27,9 +27,9 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-700 ${scrolled ? 'py-4' : 'py-8'}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-700 ${scrolled ? 'py-2 sm:py-4' : 'py-4 sm:py-8'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className={`glass rounded-3xl transition-all duration-500 relative overflow-hidden ${scrolled ? 'px-6 py-2 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-white/10' : 'px-4 py-4 border-white/5'} flex items-center justify-between`}>
+        <div className={`glass rounded-2xl sm:rounded-3xl transition-all duration-500 relative overflow-hidden ${scrolled ? 'px-4 sm:px-6 py-2 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-white/10' : 'px-3 sm:px-4 py-3 sm:py-4 border-white/5'} flex items-center justify-between`}>
           {/* Animated Background Glow */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-brand-orange/50 to-transparent" />
           
@@ -40,15 +40,15 @@ export default function Navbar() {
                 <div className="absolute inset-0 bg-white/20 rounded-xl animate-pulse" />
               </div>
               <div className="flex flex-col">
-                <span className="text-sm sm:text-base font-black tracking-tighter text-white uppercase leading-none">
+                <span className="text-xs min-[360px]:text-sm sm:text-base font-black tracking-tighter text-white uppercase leading-none">
                   Vishwakarma <span className="text-amber-500">Welding</span>
                 </span>
-                <span className="text-[6px] font-black tracking-[0.2em] text-gray-500 uppercase mt-1">Workspace • Innovate • Build • Solve</span>
+                <span className="text-[6px] font-black tracking-[0.2em] text-gray-500 uppercase mt-1 hidden min-[400px]:block">Workspace • Innovate • Build • Solve</span>
               </div>
             </Link>
           </div>
           
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <div className="flex items-center bg-white/5 rounded-2xl p-1.5 border border-white/5">
               {navLinks.map((item) => {
                 const isActive = pathname === item.href;
@@ -115,7 +115,7 @@ export default function Navbar() {
 
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-3 rounded-2xl bg-white/5 text-white focus:outline-none md:hidden border border-white/5"
+              className="p-3 rounded-2xl bg-white/5 text-white focus:outline-none lg:hidden border border-white/5"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"} />
@@ -127,7 +127,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {isOpen && (
-        <div className="md:hidden mx-4 mt-3 glass rounded-[2.5rem] border-white/10 overflow-hidden animate-in fade-in slide-in-from-top-4 duration-500 shadow-2xl">
+        <div className="lg:hidden mx-4 mt-3 glass rounded-[2.5rem] border-white/10 overflow-hidden animate-in fade-in slide-in-from-top-4 duration-500 shadow-2xl">
           <div className="p-4 space-y-2">
             {navLinks.map((item) => (
               <Link 

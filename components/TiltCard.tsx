@@ -61,7 +61,7 @@ export default function TiltCard() {
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
           onClick={downloadCard}
-          className="relative w-full rounded-[2.5rem] overflow-hidden border border-amber-500/20 shadow-2xl transition-all duration-300 ease-out select-none"
+          className="relative w-full rounded-[1.5rem] sm:rounded-[2.5rem] overflow-hidden border border-amber-500/20 shadow-2xl transition-all duration-300 ease-out select-none"
           style={{
             transform: `rotateX(${rotate.x}deg) rotateY(${rotate.y}deg) scale3d(${isHovered ? 1.02 : 1}, ${isHovered ? 1.02 : 1}, 1)`,
             boxShadow: isHovered 
@@ -89,7 +89,7 @@ export default function TiltCard() {
       {/* Action Download Button */}
       <button 
         onClick={downloadCard}
-        className="px-8 py-4 bg-gradient-to-r from-amber-500 to-brand-orange text-white font-black rounded-2xl shadow-lg shadow-amber-500/10 hover:shadow-amber-500/30 hover:scale-105 active:scale-95 transition-all text-xs sm:text-sm uppercase tracking-widest flex items-center gap-3 border border-amber-400/25"
+        className="px-4 py-3 sm:px-8 sm:py-4 bg-gradient-to-r from-amber-500 to-brand-orange text-white font-black rounded-xl sm:rounded-2xl shadow-lg shadow-amber-500/10 hover:shadow-amber-500/30 hover:scale-105 active:scale-95 transition-all text-[10px] sm:text-xs uppercase tracking-widest flex items-center gap-3 border border-amber-400/25"
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />

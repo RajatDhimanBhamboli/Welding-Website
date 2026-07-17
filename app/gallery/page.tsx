@@ -69,7 +69,7 @@ function BeforeAfterSlider({ before, after, title }: { before: string; after: st
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onTouchMove={handleTouchMove}
-      className="relative w-full h-[450px] overflow-hidden rounded-[2.5rem] border border-white/10 select-none cursor-ew-resize group shadow-[0_30px_60px_rgba(0,0,0,0.8)] bg-brand-charcoal"
+      className="relative w-full h-[280px] sm:h-[380px] md:h-[450px] overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] border border-white/10 select-none cursor-ew-resize group shadow-[0_30px_60px_rgba(0,0,0,0.8)] bg-brand-charcoal"
     >
       {/* After Image (Base) */}
       <img 
@@ -126,13 +126,13 @@ export default function GalleryPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-24">
           <h1 className="text-brand-orange font-black tracking-[0.4em] uppercase text-sm mb-6">Expert Demonstrations</h1>
-          <p className="text-6xl md:text-9xl font-black text-white tracking-tighter leading-[0.8]">DESI METAL <br /><span className="text-gray-700">TRANSFORMED.</span></p>
+          <p className="text-5xl sm:text-7xl md:text-9xl font-black text-white tracking-tighter leading-[0.8]">DESI METAL <br /><span className="text-gray-700">TRANSFORMED.</span></p>
         </div>
 
         <div className="space-y-32">
           {projects.map((project, idx) => (
-            <div key={idx} className="group glass p-8 rounded-[3.5rem] border-white/5 bg-white/[0.02]">
-              <div className="flex flex-col md:flex-row gap-6 justify-between items-start md:items-end mb-8">
+            <div key={idx} className="group glass p-4 sm:p-8 rounded-[2rem] sm:rounded-[3.5rem] border-white/5 bg-white/[0.02]">
+              <div className="flex flex-col lg:flex-row gap-6 justify-between items-start lg:items-end mb-8">
                 <div>
                   <span className="text-brand-orange font-black text-xs uppercase tracking-widest block mb-2">{project.category} CASE STUDY</span>
                   <h2 className="text-4xl font-black text-white uppercase tracking-tighter">{project.title}</h2>

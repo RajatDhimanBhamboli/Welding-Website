@@ -52,26 +52,26 @@ export default function AboutPage() {
               Our Legacy | Est. 2000
             </span>
           </div>
-          <h1 className="text-5xl md:text-8xl font-black text-white leading-[0.9] tracking-tighter mb-8 uppercase">
+          <h1 className="text-4xl sm:text-6xl md:text-8xl font-black text-white leading-[0.9] tracking-tighter mb-8 uppercase">
             THE ART OF <br />
             <span className="text-gradient">IRON & STEEL.</span>
           </h1>
           <p className="max-w-3xl mx-auto text-lg md:text-xl text-gray-400 font-medium leading-relaxed">
-            We don't just melt metal; we shape solutions. Over the last 24 years, Welding Experts has transitioned from a humble local repair shop into Mohali’s premier destination for heavy industrial fabrication and precision lathe work.
+            We don't just melt metal; we shape solutions. Over the last 24 years, Vishwakarma Welding Works has transitioned from a humble local repair shop into Jagadhri’s premier destination for heavy industrial fabrication and precision lathe work.
           </p>
         </div>
       </section>
 
       {/* The Story & Technician Section */}
-      <section className="py-24 relative z-10 bg-white rounded-[4rem] text-brand-dark">
+      <section className="py-12 sm:py-24 relative z-10 bg-white rounded-[2rem] sm:rounded-[4rem] text-brand-dark">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center gap-16">
             <div className="lg:w-1/2">
-              <div className="relative rounded-[3rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)]">
+              <div className="relative rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)]">
                 <img 
                   src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=2070" 
                   alt="Industrial workshop and lathe machinery" 
-                  className="w-full h-[550px] object-cover scale-105 hover:scale-100 transition-transform duration-1000"
+                  className="w-full h-[250px] sm:h-[400px] lg:h-[550px] object-cover scale-105 hover:scale-100 transition-transform duration-1000"
                 />
                 <div className="absolute inset-0 bg-brand-orange/10 mix-blend-overlay" />
               </div>
@@ -144,9 +144,9 @@ export default function AboutPage() {
             <h2 className="text-4xl md:text-6xl font-black text-white mt-4">HISTORICAL TIMELINE</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {milestones.map((milestone, idx) => (
-              <div key={idx} className="glass p-8 rounded-3xl border-white/5 relative group hover:border-brand-orange/30 transition-colors">
+              <div key={idx} className="glass p-5 sm:p-8 rounded-[2rem] sm:rounded-3xl border-white/5 relative group hover:border-brand-orange/30 transition-colors">
                 <span className="text-5xl font-black text-brand-orange opacity-40 group-hover:opacity-100 transition-opacity block mb-6 italic">
                   {milestone.year}
                 </span>

@@ -40,7 +40,7 @@ export default function ShopPage() {
         <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
           <div>
             <h1 className="text-brand-orange font-black tracking-[0.3em] uppercase text-sm mb-4">Precision Inventory</h1>
-            <p className="text-5xl md:text-8xl font-black text-white tracking-tighter">BUILT TO <br /><span className="text-gray-700">ENDURE.</span></p>
+            <p className="text-4xl sm:text-6xl md:text-8xl font-black text-white tracking-tighter">BUILT TO <br /><span className="text-gray-700">ENDURE.</span></p>
           </div>
           <div className="flex gap-4">
             <button className="px-6 py-3 glass rounded-xl text-white font-bold hover:bg-white/10 transition-all">All Items</button>
@@ -57,8 +57,8 @@ export default function ShopPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {products.map((product) => (
-              <div key={product._id} className="group glass rounded-[2.5rem] overflow-hidden border-white/5 hover:border-brand-orange/50 transition-all duration-500 flex flex-col p-4">
-                <div className="relative h-64 rounded-[2rem] overflow-hidden">
+              <div key={product._id} className="group glass rounded-[1.5rem] sm:rounded-[2.5rem] overflow-hidden border-white/5 hover:border-brand-orange/50 transition-all duration-500 flex flex-col p-3 sm:p-4">
+                <div className="relative h-64 rounded-[1.2rem] sm:rounded-[2rem] overflow-hidden">
                   <img 
                     src={product.image} 
                     alt={product.name}
@@ -71,7 +71,7 @@ export default function ShopPage() {
                   </div>
                 </div>
                 
-                <div className="p-6 flex flex-col flex-grow">
+                <div className="p-4 sm:p-6 flex flex-col flex-grow">
                   <h3 className="text-2xl font-black text-white mb-2 uppercase tracking-tighter group-hover:text-brand-orange transition-colors">{product.name}</h3>
                   <p className="text-gray-400 font-medium text-sm mb-8 line-clamp-2">
                     {product.description}
