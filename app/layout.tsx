@@ -5,7 +5,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CartProvider } from "@/context/CartContext";
 import { AuthProvider } from "@/context/AuthContext";
+import { LanguageProvider } from "@/context/LanguageContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import WeldingCursor from "@/components/WeldingCursor";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,14 +45,19 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col bg-white dark:bg-brand-dark font-sans">
         <AuthProvider>
-          <CartProvider>
-            <Navbar />
-            <main className="flex-grow">
-              {children}
-            </main>
-            <Footer />
-            <WhatsAppButton />
-          </CartProvider>
+          <LanguageProvider>
+            <ThemeProvider>
+              <CartProvider>
+                <Navbar />
+                <main className="flex-grow">
+                  {children}
+                </main>
+                <Footer />
+                <WhatsAppButton />
+                <WeldingCursor />
+              </CartProvider>
+            </ThemeProvider>
+          </LanguageProvider>
         </AuthProvider>
       </body>
     </html>

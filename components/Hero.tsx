@@ -3,6 +3,7 @@
 import Link from "next/link";
 import SparkParticles from "./SparkParticles";
 import { useState, useEffect } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 // Animated Stat Card Component
 function StatCard({ label, targetNum, suffix }: { label: string; targetNum: number; suffix: string }) {
@@ -43,6 +44,8 @@ function StatCard({ label, targetNum, suffix }: { label: string; targetNum: numb
 }
 
 export default function Hero() {
+  const { t } = useLanguage();
+
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-brand-dark">
       {/* Background Glows - Fixed to Viewport Top */}
@@ -60,18 +63,17 @@ export default function Hero() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-32 md:mt-40">
         <div className="animate-float">
           <span className="inline-block py-2 px-6 rounded-full glass text-amber-500 text-xs font-black tracking-[0.3em] uppercase mb-8 border border-amber-500/30 spark-glow">
-            Est. 2000 | Vishwakarma Welding Works
+            {t("hero.est")}
           </span>
         </div>
         
         <h1 className="text-4xl min-[360px]:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-white leading-[0.9] tracking-tighter mb-8 uppercase">
-          WE WELD THE <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-500 to-brand-orange">IMPOSSIBLE.</span>
+          {t("hero.title1")} <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-500 to-brand-orange">{t("hero.title2")}</span>
         </h1>
         
         <p className="max-w-2xl mx-auto text-lg md:text-xl text-gray-400 font-medium leading-relaxed mb-12">
-          From heavy-duty tractor trolleys to precision lathe engineering (Chhudiya). 
-          When others say "it can't be fixed," we say <span className="text-white italic underline decoration-amber-500 decoration-4">"watch us."</span>
+          {t("hero.desc")}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
@@ -80,7 +82,7 @@ export default function Hero() {
             className="group relative px-10 py-5 bg-brand-orange text-white rounded-2xl font-black text-lg overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(255,95,0,0.4)]"
           >
             <span className="relative z-10 flex items-center gap-2">
-              Our Services
+              {t("hero.btn.services")}
               <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
@@ -92,16 +94,16 @@ export default function Hero() {
             href="/shop" 
             className="px-10 py-5 glass text-white rounded-2xl font-black text-lg hover:bg-white/10 transition-all border-white/10"
           >
-            Explore Shop
+            {t("hero.btn.shop")}
           </Link>
         </div>
 
         {/* Floating Stats with count-up animations */}
         <div className="mt-24 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto">
-          <StatCard label="Years Experience" targetNum={24} suffix="+" />
-          <StatCard label="Repairs Done" targetNum={12} suffix="k+" />
-          <StatCard label="Products Sold" targetNum={500} suffix="+" />
-          <StatCard label="Customer Trust" targetNum={100} suffix="%" />
+          <StatCard label={t("hero.stat.exp")} targetNum={24} suffix="+" />
+          <StatCard label={t("hero.stat.repairs")} targetNum={12} suffix="k+" />
+          <StatCard label={t("hero.stat.products")} targetNum={500} suffix="+" />
+          <StatCard label={t("hero.stat.trust")} targetNum={100} suffix="%" />
         </div>
       </div>
       

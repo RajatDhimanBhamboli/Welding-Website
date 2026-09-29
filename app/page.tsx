@@ -5,38 +5,40 @@ import Link from "next/link";
 import VisitingCard from "@/components/VisitingCard";
 import TiltCard from "@/components/TiltCard";
 import { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Home() {
   const [cardType, setCardType] = useState<"digital" | "scan">("digital");
+  const { t } = useLanguage();
 
   const bentoServices = [
     {
-      title: "Tractor Trolley Expert",
-      desc: "Old to New. Structural reinforcement for heavy agricultural loads.",
+      titleKey: "bento.trolley.title",
+      descKey: "bento.trolley.desc",
       icon: "🚜",
       size: "col-span-1 md:col-span-2 row-span-2",
       color: "from-brand-orange/20 to-brand-orange/5",
       bgImage: "https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?q=80&w=2070"
     },
     {
-      title: "Lathe Precision",
-      desc: "Chhudiya cutting & custom machine components.",
+      titleKey: "bento.lathe.title",
+      descKey: "bento.lathe.desc",
       icon: "⚙️",
       size: "col-span-1 md:col-span-2 row-span-1",
       color: "from-amber-500/10 to-transparent",
       bgImage: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=2070"
     },
     {
-      title: "Gas Cutting",
-      desc: "Industrial grade sheet and plate accuracy.",
+      titleKey: "bento.gas.title",
+      descKey: "bento.gas.desc",
       icon: "🔥",
       size: "col-span-1 row-span-1",
       color: "from-red-500/10 to-transparent",
       bgImage: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=2070"
     },
     {
-      title: "Metal Sheds",
-      desc: "Heavy structural fabrication built for generations.",
+      titleKey: "bento.shed.title",
+      descKey: "bento.shed.desc",
       icon: "🏗️",
       size: "col-span-1 row-span-1",
       color: "from-emerald-500/10 to-transparent",
@@ -71,12 +73,12 @@ export default function Home() {
       <section className="py-24 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="text-amber-500 font-black tracking-widest uppercase text-xs">Direct Verification</span>
+            <span className="text-amber-500 font-black tracking-widest uppercase text-xs">{t("showcase.verify")}</span>
             <h2 className="text-4xl md:text-6xl font-black text-white mt-4 uppercase tracking-tighter">
-              VISITING CARD PORTFOLIO
+              {t("showcase.title")}
             </h2>
             <p className="text-gray-400 max-w-xl mx-auto mt-4 text-sm font-medium">
-              Save our official contact coordinates. Tap the toggle below to switch between the modern interactive card and the original physical visiting card image.
+              {t("showcase.desc")}
             </p>
           </div>
 
@@ -84,15 +86,15 @@ export default function Home() {
           <div className="flex justify-center gap-4 mb-16 relative z-30">
             <button 
               onClick={() => setCardType("digital")}
-              className={`px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all hover:scale-105 ${cardType === "digital" ? "bg-gradient-to-r from-amber-400 to-amber-600 text-brand-dark shadow-lg shadow-amber-500/25" : "bg-white/5 text-gray-400 hover:text-white border border-white/5"}`}
+              className={`px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all hover:scale-105 cursor-pointer ${cardType === "digital" ? "bg-gradient-to-r from-amber-400 to-amber-600 text-brand-dark shadow-lg shadow-amber-500/25" : "bg-white/5 text-gray-400 hover:text-white border border-white/5"}`}
             >
-              Interactive Card
+              {t("showcase.btn.digital")}
             </button>
             <button 
               onClick={() => setCardType("scan")}
-              className={`px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all hover:scale-105 ${cardType === "scan" ? "bg-gradient-to-r from-amber-400 to-amber-600 text-brand-dark shadow-lg shadow-amber-500/25" : "bg-white/5 text-gray-400 hover:text-white border border-white/5"}`}
+              className={`px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all hover:scale-105 cursor-pointer ${cardType === "scan" ? "bg-gradient-to-r from-amber-400 to-amber-600 text-brand-dark shadow-lg shadow-amber-500/25" : "bg-white/5 text-gray-400 hover:text-white border border-white/5"}`}
             >
-              Original Card Scan
+              {t("showcase.btn.scan")}
             </button>
           </div>
 
@@ -108,11 +110,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
-              <h2 className="text-brand-orange font-black tracking-[0.2em] uppercase text-sm mb-4">Service Capabilities</h2>
-              <p className="text-5xl md:text-7xl font-black text-white tracking-tighter">ENGINEERED <br /><span className="text-gray-700">TO LAST.</span></p>
+              <h2 className="text-brand-orange font-black tracking-[0.2em] uppercase text-sm mb-4">{t("bento.capabilities")}</h2>
+              <p className="text-5xl md:text-7xl font-black text-white tracking-tighter">
+                {t("bento.engineered")} <br /><span className="text-gray-700">{t("bento.last")}</span>
+              </p>
             </div>
             <Link href="/services" className="px-8 py-4 glass text-white font-black rounded-2xl hover:bg-white/10 transition-all uppercase text-sm tracking-widest hover:border-amber-500/50">
-              See All Expertise
+              {t("bento.all")}
             </Link>
           </div>
 
@@ -141,8 +145,8 @@ export default function Home() {
                 </div>
 
                 <div className="relative z-10">
-                  <h3 className="text-2xl font-black text-white mb-2 uppercase tracking-tighter group-hover:text-amber-500 transition-colors">{service.title}</h3>
-                  <p className="text-gray-400 font-medium text-sm leading-relaxed">{service.desc}</p>
+                  <h3 className="text-2xl font-black text-white mb-2 uppercase tracking-tighter group-hover:text-amber-500 transition-colors">{t(service.titleKey)}</h3>
+                  <p className="text-gray-400 font-medium text-sm leading-relaxed">{t(service.descKey)}</p>
                 </div>
               </div>
             ))}
@@ -168,18 +172,20 @@ export default function Home() {
               </div>
             </div>
             <div className="lg:w-1/2">
-              <span className="text-brand-orange font-black tracking-widest uppercase text-xs">DESI TECHNICAL MASTERY</span>
-              <h3 className="text-5xl md:text-7xl font-black leading-[1.1] mt-4 mb-8">WHERE PRECISION <br /> MEETS <span className="italic text-gray-300">PASSION.</span></h3>
+              <span className="text-brand-orange font-black tracking-widest uppercase text-xs">{t("tech.mastery")}</span>
+              <h3 className="text-5xl md:text-7xl font-black leading-[1.1] mt-4 mb-8">
+                {t("tech.title1")} <br /> <span className="italic text-gray-300">{t("tech.title2")}</span>
+              </h3>
               <p className="text-xl text-gray-600 mb-10 leading-relaxed font-medium">
-                At Vishwakarma Welding Works, our master technician doesn't just weld metal; he solves complex load and threading challenges with absolute precision. With 24+ years of hands-on experience, we specialize in heavy-duty repairs and design innovations.
+                {t("tech.desc")}
               </p>
               
               <div className="space-y-6 mb-12">
                 {[
-                  "Specialist in Tractor-Trolley Structural Physics",
-                  "Master of Precision Lathe Threading (Chhudiya)",
-                  "Expert in Heavy-Duty Hydraulic Systems",
-                  "Legacy Industrial Machinery Restoration"
+                  t("tech.spec1"),
+                  t("tech.spec2"),
+                  t("tech.spec3"),
+                  t("tech.spec4")
                 ].map((text, i) => (
                   <div key={i} className="flex items-center gap-4 group">
                     <div className="w-10 h-10 rounded-full bg-brand-dark text-white flex items-center justify-center font-black group-hover:bg-amber-500 transition-colors">0{i+1}</div>
@@ -189,7 +195,7 @@ export default function Home() {
               </div>
 
               <Link href="/contact" className="inline-flex items-center gap-4 px-10 py-5 bg-brand-dark text-white rounded-2xl font-black text-lg hover:bg-amber-500 transition-all shadow-2xl">
-                Consult the Expert
+                {t("tech.consult")}
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
@@ -204,11 +210,11 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
             <div className="max-w-2xl">
-              <h2 className="text-brand-orange font-black tracking-widest uppercase text-sm mb-4">Precision Manufacturing</h2>
-              <p className="text-5xl md:text-7xl font-black text-white tracking-tighter">BUILT TO <br /><span className="text-gradient">OUTLAST.</span></p>
+              <h2 className="text-brand-orange font-black tracking-widest uppercase text-sm mb-4">{t("prod.manufacturing")}</h2>
+              <p className="text-5xl md:text-7xl font-black text-white tracking-tighter">{t("prod.outlast")}</p>
             </div>
             <Link href="/shop" className="group flex items-center gap-4 text-white font-black text-lg">
-              Visit the Shop
+              {t("prod.shop")}
               <div className="w-14 h-14 rounded-full border-2 border-white/20 flex items-center justify-center group-hover:border-amber-500 group-hover:bg-amber-500 transition-all">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -224,13 +230,13 @@ export default function Home() {
                 <img src="https://images.unsplash.com/photo-1558981403-c5f91cbba527?q=80&w=2070&auto=format&fit=crop" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Bike Box" />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-90" />
                 <div className="absolute top-8 left-8">
-                  <span className="px-6 py-2 glass rounded-full text-white font-black text-xs uppercase tracking-widest">Premium Accessory</span>
+                  <span className="px-6 py-2 glass rounded-full text-white font-black text-xs uppercase tracking-widest">{t("prod.badge.acc")}</span>
                 </div>
               </div>
               <div className="p-10">
-                <h4 className="text-3xl font-black text-white mb-4 uppercase tracking-tighter">THE TITAN SIDE BOX</h4>
+                <h4 className="text-3xl font-black text-white mb-4 uppercase tracking-tighter">{t("prod.t1.title")}</h4>
                 <p className="text-gray-400 mb-8 font-medium text-lg leading-relaxed">
-                  Indestructible steel fabrication for heavy-duty storage. Custom built for your bike's chassis with aerodynamic precision.
+                  {t("prod.t1.desc")}
                 </p>
                 <div className="flex items-center justify-between">
                   <span className="text-4xl font-black text-amber-500">₹2,499</span>
@@ -249,13 +255,13 @@ export default function Home() {
                 <img src="https://images.unsplash.com/photo-1505691723518-36a5ac3be353?q=80&w=2070&auto=format&fit=crop" className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Desi Bed" />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-90" />
                 <div className="absolute top-8 left-8">
-                  <span className="px-6 py-2 glass rounded-full text-white font-black text-xs uppercase tracking-widest">Masterpiece Furniture</span>
+                  <span className="px-6 py-2 glass rounded-full text-white font-black text-xs uppercase tracking-widest">{t("prod.badge.furn")}</span>
                 </div>
               </div>
               <div className="p-10">
-                <h4 className="text-3xl font-black text-white mb-4 uppercase tracking-tighter">IRON-CORE DESI BED</h4>
+                <h4 className="text-3xl font-black text-white mb-4 uppercase tracking-tighter">{t("prod.t2.title")}</h4>
                 <p className="text-gray-400 mb-8 font-medium text-lg leading-relaxed">
-                  The legendary Manja, reimagined with structural steel. Unbreakable, comfortable, and designed to last generations.
+                  {t("prod.t2.desc")}
                 </p>
                 <div className="flex items-center justify-between">
                   <span className="text-4xl font-black text-amber-500">₹4,999</span>
@@ -281,11 +287,11 @@ export default function Home() {
             <path d="M14.017 21L14.017 18C14.017 16.899 14.914 16 16.014 16L19.014 16C19.564 16 20.014 15.55 20.014 15L20.014 12C20.014 11.45 19.564 11 19.014 11L15.014 11C13.914 11 13.014 10.1 13.014 9L13.014 6C13.014 4.899 13.914 4 15.014 4L18.014 4C19.114 4 20.014 4.899 20.014 6L20.014 7L21.014 7C22.114 7 23.014 7.9 23.014 9L23.014 15C23.014 17.209 21.223 19 19.014 19L18.014 19C17.464 19 17.014 19.45 17.014 20L17.014 21L14.017 21ZM3.014 21L3.014 18C3.014 16.899 3.911 16 5.011 16L8.011 16C8.561 16 9.011 15.55 9.011 15L9.011 12C9.011 11.45 8.561 11 8.011 11L4.011 11C2.911 11 2.011 10.1 2.011 9L2.011 6C2.011 4.899 2.911 4 4.011 4L7.011 4C8.111 4 9.011 4.899 9.011 6L9.011 7L10.011 7C11.111 7 12.011 7.9 12.011 9L12.011 15C12.011 17.209 10.22 19 8.011 19L7.011 19C6.461 19 6.011 19.45 6.011 20L6.011 21L3.014 21Z" />
           </svg>
           <h2 className="text-4xl md:text-6xl font-black text-white mb-12 tracking-tighter leading-tight uppercase">
-            "TECHNOLOGY CHANGES, <br /> BUT PURE CRAFTSMANSHIP <br /> IS ETERNAL."
+            "{t("quote.title")}"
           </h2>
           <div className="flex items-center justify-center gap-4">
             <div className="w-12 h-px bg-white/50" />
-            <p className="text-white font-black tracking-widest uppercase text-sm">THE MASTER TECHNICIAN</p>
+            <p className="text-white font-black tracking-widest uppercase text-sm">{t("quote.author")}</p>
             <div className="w-12 h-px bg-white/50" />
           </div>
         </div>

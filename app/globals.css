@@ -2,10 +2,10 @@
 
 @theme {
   --color-brand-charcoal: #0A0A0B;
-  --color-brand-orange: #FF5F00;
+  --color-brand-orange: var(--color-brand-orange);
   --color-brand-silver: #A1A1AA;
   --color-brand-dark: #050505;
-  --color-brand-glow: rgba(255, 95, 0, 0.4);
+  --color-brand-glow: var(--color-brand-glow);
   
   --font-industrial: "Inter", sans-serif;
 }
@@ -13,7 +13,30 @@
 :root {
   --background: #050505;
   --foreground: #F4F4F5;
+  --color-brand-orange: #FF5F00;
+  --color-brand-glow: rgba(255, 95, 0, 0.4);
 }
+
+.theme-orange {
+  --color-brand-orange: #FF5F00;
+  --color-brand-glow: rgba(255, 95, 0, 0.4);
+}
+
+.theme-cyan {
+  --color-brand-orange: #00E5FF;
+  --color-brand-glow: rgba(0, 229, 255, 0.4);
+}
+
+.theme-rust {
+  --color-brand-orange: #D97706;
+  --color-brand-glow: rgba(217, 119, 6, 0.4);
+}
+
+.theme-green {
+  --color-brand-orange: #10B981;
+  --color-brand-glow: rgba(16, 185, 129, 0.4);
+}
+
 
 body {
   background: var(--background);
@@ -77,3 +100,11 @@ body {
   grid-template-rows: repeat(2, minmax(200px, auto));
   gap: 1.5rem;
 }
+
+@media (hover: hover) {
+  .custom-cursor-active,
+  .custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
