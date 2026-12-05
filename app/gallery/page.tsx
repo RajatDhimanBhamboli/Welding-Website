@@ -1,159 +1,104 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import BeforeAfterSlider from "@/components/BeforeAfterSlider";
+import { useLanguage } from "@/context/LanguageContext";
+import { WhatsAppIcon } from "@/components/Icons";
 
-const projects = [
-  {
-    title: "Tractor Trolley Overhaul",
-    category: "Restoration",
-    before: "https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?q=80&w=2070",
-    after: "https://images.unsplash.com/photo-1594488687129-7b9bc6bb2fdc?q=80&w=2070",
-    desc: "Complete structural repair of a 15-year-old sagged chassis, reinforced with heavy channel sections and finished with anti-rust paint."
-  },
-  {
-    title: "Lathe Threading Work",
-    category: "Precision",
-    before: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=2070",
-    after: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=2070",
-    desc: "High-precision lathe boring and cutting of internal/external threads (Chhudiya) for a heavy hydraulic press cylinder."
-  },
-  {
-    title: "Custom Steel Shed",
-    category: "Fabrication",
-    before: "https://images.unsplash.com/photo-1590069261209-f8e9b8642343?q=80&w=2070",
-    after: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=2069",
-    desc: "Design and manual gas-cut assembly of a 50x100ft industrial steel truss shed structure built to endure strong winds."
-  }
-];
+export default function Gallery() {
+  const { language } = useLanguage();
+  const phone = "919992645473";
 
-function BeforeAfterSlider({ before, after, title }: { before: string; after: string; title: string }) {
-  const [sliderPos, setSliderPos] = useState(50);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [containerWidth, setContainerWidth] = useState(0);
-
-  useEffect(() => {
-    if (containerRef.current) {
-      setContainerWidth(containerRef.current.offsetWidth);
-
-      const handleResize = () => {
-        if (containerRef.current) {
-          setContainerWidth(containerRef.current.offsetWidth);
-        }
-      };
-
-      window.addEventListener("resize", handleResize);
-      return () => window.removeEventListener("resize", handleResize);
-    }
-  }, []);
-
-  const handleMove = (clientX: number) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
-    setSliderPos(percentage);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    handleMove(e.clientX);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.touches[0]) {
-      handleMove(e.touches[0].clientX);
-    }
-  };
+  const projects = [
+    {
+      title: language === "hi" ? "ट्रैक्टर ट्रॉली चेसिस सुदृढ़ीकरण" : "Tractor Trolley Chassis Straightening",
+      category: language === "hi" ? "ट्रॉली रिपेयर" : "Trolley Repair",
+      desc:
+        language === "hi"
+          ? "15 साल पुरानी झुकी हुई गन्ने की ट्रॉली को हाइड्रोलिक प्रेस द्वारा सीधा करके 10-इंच भारी चैनल वेल्ड किया गया।"
+          : "Complete alignment of a bent sugarcane trolley chassis reinforced with heavy 10-inch channel steel.",
+      before: "https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?q=80&w=2070",
+      after: "https://images.unsplash.com/photo-1594488687129-7b9bc6bb2fdc?q=80&w=2070",
+    },
+    {
+      title: language === "hi" ? "खराद मशीन पर हाइड्रोलिक जैक व चूड़ी (लेथ वर्क)" : "Hydraulic Jack Rebuild & Lathe Threading",
+      category: language === "hi" ? "लेथ खराद" : "Lathe Engineering",
+      desc:
+        language === "hi"
+          ? "घिसे हुए हाइड्रोलिक पिस्टन रॉड की सटीक लेथ टर्निंग, नई चूड़ी काटना और कस्टम ब्रास बुश फिटिंग।"
+          : "Precision turning on heavy lathe machine, fresh internal/external threading, and custom brass bushing.",
+      before: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=2070",
+      after: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=2070",
+    },
+    {
+      title: language === "hi" ? "इंडस्ट्रियल वेयरहाउस शेड ट्रस व वेल्डिंग" : "Warehouse Roof Trusses & Structural Welding",
+      category: language === "hi" ? "शेड व स्ट्रक्चर" : "Industrial Sheds",
+      desc:
+        language === "hi"
+          ? "40-फुट लंबे हैवी एंगल ट्रस की सटीक कटिंग, फुल-पेनेट्रेशन वेल्डिंग और एंटी-रस्ट कोटिंग।"
+          : "Fabrication of 40-foot angle roof trusses, heavy structural welding joints, and industrial tin roofing.",
+      before: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=2069",
+      after: "https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?q=80&w=2070",
+    },
+  ];
 
   return (
-    <div 
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onTouchMove={handleTouchMove}
-      className="relative w-full h-[280px] sm:h-[380px] md:h-[450px] overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] border border-white/10 select-none cursor-ew-resize group shadow-[0_30px_60px_rgba(0,0,0,0.8)] bg-brand-charcoal"
-    >
-      {/* After Image (Base) */}
-      <img 
-        src={after} 
-        alt={`${title} After`}
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-      />
-      <div className="absolute top-6 right-6 bg-brand-orange text-white px-5 py-2 rounded-full font-black text-xs uppercase tracking-widest z-20 shadow-lg spark-glow border border-brand-orange/40">
-        After
-      </div>
-
-      {/* Before Image (Clipped overlay) */}
-      <div 
-        className="absolute inset-y-0 left-0 overflow-hidden pointer-events-none z-10"
-        style={{ width: `${sliderPos}%` }}
-      >
-        <div 
-          className="absolute inset-y-0 left-0 h-full"
-          style={{ width: containerWidth ? `${containerWidth}px` : "100%" }}
-        >
-          <img 
-            src={before} 
-            alt={`${title} Before`}
-            className="w-full h-full object-cover grayscale brightness-90"
-          />
+    <div className="bg-[#EAEFF6] dark:bg-[#070C17] min-h-screen">
+      <section className="bg-[#0B1324] dark:bg-[#060A13] text-white steel-grid py-10 sm:py-16 lg:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="text-[#38BDF8] font-bold tracking-widest uppercase text-xs block">
+            {language === "hi" ? "काम का सबूत" : "Proof of Craftsmanship"}
+          </span>
+          <h1 className="mt-2 font-display text-3xl min-[380px]:text-4xl sm:text-6xl font-bold text-white uppercase tracking-tight leading-tight">
+            {language === "hi" ? "हमारे काम की गैलरी (पहले और बाद में)" : "Real Work Gallery (Before & After)"}
+          </h1>
+          <p className="mt-3 sm:mt-4 max-w-2xl mx-auto text-slate-300 text-xs sm:text-base leading-relaxed">
+            {language === "hi"
+              ? "बीच की लाइन को बाएं-दाएं खींचकर देखें कि पुरानी या टूटी मशीन को हमारे कारीगर कैसे नया बना देते हैं।"
+              : "Drag the center divider slider to inspect how worn-out and broken machinery is restored to solid strength."}
+          </p>
         </div>
-        <div className="absolute top-6 left-6 bg-brand-charcoal text-white px-5 py-2 rounded-full font-black text-xs uppercase tracking-widest z-20 shadow-lg border border-white/10">
-          Before
-        </div>
-      </div>
+      </section>
 
-      {/* Slider Split Line */}
-      <div 
-        className="absolute inset-y-0 w-1 bg-brand-orange z-30 pointer-events-none shadow-[0_0_15px_#FF5F00]"
-        style={{ left: `${sliderPos}%` }}
-      >
-        <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-12 h-12 bg-brand-charcoal text-brand-orange rounded-full flex items-center justify-center font-black shadow-[0_0_30px_rgba(255,95,0,0.5)] border-2 border-brand-orange">
-          <svg className="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.5" d="M8 9l-4 4m0 0l4 4m-4-4h16m-4-4l4 4m0 0l-4 4" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export default function GalleryPage() {
-  return (
-    <div className="bg-brand-dark min-h-screen py-32 mt-12 md:mt-20 relative overflow-hidden">
-      {/* Background Glow */}
-      <div className="absolute top-0 right-0 w-[50%] h-[50%] glow-bg blur-[150px] opacity-15" />
-      <div className="absolute bottom-0 left-0 w-[50%] h-[50%] glow-bg blur-[150px] opacity-10" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-24">
-          <h1 className="text-brand-orange font-black tracking-[0.4em] uppercase text-sm mb-6">Expert Demonstrations</h1>
-          <p className="text-5xl sm:text-7xl md:text-9xl font-black text-white tracking-tighter leading-[0.8]">DESI METAL <br /><span className="text-gray-700">TRANSFORMED.</span></p>
-        </div>
-
-        <div className="space-y-32">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+        <div className="space-y-6 sm:space-y-12">
           {projects.map((project, idx) => (
-            <div key={idx} className="group glass p-4 sm:p-8 rounded-[2rem] sm:rounded-[3.5rem] border-white/5 bg-white/[0.02]">
-              <div className="flex flex-col lg:flex-row gap-6 justify-between items-start lg:items-end mb-8">
+            <div key={idx} className="bg-[#F9FBFD] dark:bg-[#10192B] border border-slate-300 dark:border-slate-800 shadow-sm p-4 min-[400px]:p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl">
+              <div className="flex flex-col lg:flex-row gap-3 sm:gap-4 justify-between items-start lg:items-end mb-4 sm:mb-6">
                 <div>
-                  <span className="text-brand-orange font-black text-xs uppercase tracking-widest block mb-2">{project.category} CASE STUDY</span>
-                  <h2 className="text-4xl font-black text-white uppercase tracking-tighter">{project.title}</h2>
+                  <span className="text-[#2563EB] dark:text-[#38BDF8] font-bold text-xs uppercase tracking-wider block mb-1">
+                    {project.category}
+                  </span>
+                  <h2 className="font-display text-xl min-[380px]:text-2xl sm:text-4xl font-bold text-[#0F172A] dark:text-white uppercase leading-tight">
+                    {project.title}
+                  </h2>
                 </div>
-                <p className="text-gray-400 font-medium text-lg max-w-xl">
+                <p className="text-slate-700 dark:text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
                   {project.desc}
                 </p>
               </div>
 
-              {/* Slider Container */}
-              <div className="relative">
-                <BeforeAfterSlider 
-                  before={project.before} 
-                  after={project.after} 
-                  title={project.title} 
-                />
+              <div className="mb-4 sm:mb-6">
+                <BeforeAfterSlider before={project.before} after={project.after} title={project.title} />
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-4 border-t border-slate-300 dark:border-slate-700/80">
+                <span className="text-xs sm:text-sm text-slate-700 dark:text-slate-400 font-medium">
+                  {language === "hi" ? "क्या आपको भी ऐसा काम करवाना है?" : "Need a similar repair or fabrication?"}
+                </span>
+                <a
+                  href={`https://wa.me/${phone}?text=${encodeURIComponent(`नमस्ते! मैंने आपकी गैलरी में "${project.title}" देखा। मुझे भी ऐसा काम करवाना है।`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#059669] hover:bg-[#047857] text-white rounded-xl text-xs font-bold transition-all shadow-sm"
+                >
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                  <span>{language === "hi" ? "व्हाट्सएप पर रेट पूछें" : "Inquire on WhatsApp"}</span>
+                </a>
               </div>
             </div>
           ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

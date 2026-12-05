@@ -11,7 +11,8 @@ export async function DELETE(
     const { id } = await context.params;
     await Product.findByIdAndDelete(id);
     return NextResponse.json({ success: true, message: "Product deleted" });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Error deleting product";
+    return NextResponse.json({ success: false, error: message }, { status: 400 });
   }
 }

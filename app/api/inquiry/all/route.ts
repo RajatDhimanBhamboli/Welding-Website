@@ -7,7 +7,8 @@ export async function GET() {
     await dbConnect();
     const inquiries = await Inquiry.find({}).sort({ createdAt: -1 });
     return NextResponse.json({ success: true, data: inquiries });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Error fetching inquiries";
+    return NextResponse.json({ success: false, error: message }, { status: 400 });
   }
 }

@@ -19,7 +19,7 @@ export async function middleware(request: NextRequest) {
       if (payload.role !== 'admin') {
         return NextResponse.redirect(new URL('/', request.url));
       }
-    } catch (err) {
+    } catch {
       return NextResponse.redirect(new URL('/login', request.url));
     }
   }

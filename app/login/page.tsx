@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-
 import { useAuth } from "@/context/AuthContext";
 
 export default function LoginPage() {
@@ -33,7 +32,7 @@ export default function LoginPage() {
       } else {
         setError(data.error);
       }
-    } catch (err) {
+    } catch {
       setError("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
@@ -41,52 +40,58 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="bg-brand-dark min-h-screen py-32 flex items-center justify-center px-4 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-full h-full glow-bg blur-[150px] opacity-10" />
-      
-      <div className="glass p-10 rounded-[3rem] border-white/5 w-full max-w-md relative z-10 shadow-2xl">
-        <div className="text-center mb-10">
-          <h1 className="text-4xl font-black text-white uppercase tracking-tighter">Welcome <span className="text-brand-orange">Back</span></h1>
-          <p className="text-gray-500 mt-2 font-bold uppercase text-[10px] tracking-[0.3em]">Access the Control Panel</p>
+    <div className="bg-[#EAEFF6] dark:bg-[#070C17] min-h-[80vh] py-10 sm:py-16 flex items-center justify-center px-4">
+      <div className="bg-[#F9FBFD] dark:bg-[#10192B] border border-slate-300 dark:border-slate-800 shadow-sm p-5 sm:p-10 rounded-2xl sm:rounded-3xl w-full max-w-md">
+        <div className="text-center mb-6 sm:mb-8">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-[#38BDF8]">Workshop Portal</span>
+          <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#0F172A] dark:text-white uppercase">
+            Welcome <span className="text-[#2563EB] dark:text-[#38BDF8]">Back</span>
+          </h1>
+          <p className="text-slate-700 dark:text-slate-400 mt-1 text-xs font-medium">Access the workshop control panel</p>
         </div>
 
         {error && (
-          <div className="bg-red-500/10 border border-red-500/50 text-red-500 p-4 rounded-xl mb-6 text-sm font-bold">
+          <div className="bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 p-3.5 sm:p-4 rounded-xl mb-5 sm:mb-6 text-xs sm:text-sm font-semibold">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="space-y-2">
-            <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-4">Frequency / Email</label>
-            <input 
-              type="email" required
-              className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl focus:border-brand-orange outline-none text-white font-bold transition-all"
+        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+          <div className="space-y-1.5">
+            <label className="text-xs font-bold text-[#0F172A] dark:text-slate-200">Email Address</label>
+            <input
+              type="email"
+              required
+              className="w-full px-3.5 sm:px-4 py-3 bg-white dark:bg-[#070C17] border border-slate-300 dark:border-slate-700 rounded-xl focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-none text-[#0F172A] dark:text-white font-medium text-base sm:text-sm transition-all"
               placeholder="Enter your email"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             />
           </div>
-          <div className="space-y-2">
-            <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-4">Access Key / Password</label>
-            <input 
-              type="password" required
-              className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl focus:border-brand-orange outline-none text-white font-bold transition-all"
+          <div className="space-y-1.5">
+            <label className="text-xs font-bold text-[#0F172A] dark:text-slate-200">Password</label>
+            <input
+              type="password"
+              required
+              className="w-full px-3.5 sm:px-4 py-3 bg-white dark:bg-[#070C17] border border-slate-300 dark:border-slate-700 rounded-xl focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-none text-[#0F172A] dark:text-white font-medium text-base sm:text-sm transition-all"
               placeholder="••••••••"
               value={formData.password}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
             />
           </div>
-          <button 
+          <button
             disabled={loading}
-            className="w-full py-6 bg-brand-orange text-white font-black rounded-2xl hover:scale-[1.02] transition-all shadow-xl shadow-brand-orange/30 uppercase tracking-[0.2em] text-sm disabled:opacity-50"
+            className="w-full py-4 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold rounded-xl shadow-fire uppercase tracking-wider text-xs sm:text-sm transition-all disabled:opacity-50 cursor-pointer"
           >
             {loading ? "Authenticating..." : "Login"}
           </button>
         </form>
 
-        <p className="mt-8 text-center text-gray-500 font-bold text-xs uppercase tracking-widest">
-          New to the workshop? <Link href="/signup" className="text-brand-orange hover:underline ml-1">Create Account</Link>
+        <p className="mt-6 text-center text-slate-700 dark:text-slate-400 font-medium text-xs">
+          New to the workshop?{" "}
+          <Link href="/signup" className="text-[#2563EB] dark:text-[#38BDF8] font-bold hover:underline">
+            Create Account
+          </Link>
         </p>
       </div>
     </div>

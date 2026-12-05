@@ -19,8 +19,9 @@ export async function POST(request: Request) {
       url: uploadResponse.secure_url 
     });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Error uploading file";
     console.error('Cloudinary Error:', error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
   }
 }

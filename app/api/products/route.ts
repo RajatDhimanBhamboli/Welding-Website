@@ -7,8 +7,9 @@ export async function GET() {
     await dbConnect();
     const products = await Product.find({});
     return NextResponse.json({ success: true, data: products });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Error fetching products";
+    return NextResponse.json({ success: false, error: message }, { status: 400 });
   }
 }
 
@@ -18,7 +19,8 @@ export async function POST(request: Request) {
     const body = await request.json();
     const product = await Product.create(body);
     return NextResponse.json({ success: true, data: product }, { status: 201 });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Error creating product";
+    return NextResponse.json({ success: false, error: message }, { status: 400 });
   }
 }

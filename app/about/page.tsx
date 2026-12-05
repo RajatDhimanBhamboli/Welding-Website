@@ -1,189 +1,188 @@
 "use client";
 
 import Link from "next/link";
+import { useLanguage } from "@/context/LanguageContext";
+import {
+  ArrowRightIcon,
+  CogIcon,
+  HammerIcon,
+  TractorIcon,
+  WarehouseIcon,
+  WrenchIcon,
+} from "@/components/Icons";
 
 export default function AboutPage() {
+  const { language } = useLanguage();
+
   const capabilities = [
     {
-      title: "Desi Innovation (Jugaad)",
-      desc: "Solving structural and mechanical problems that baffle modern engineers. If others can't fix it, we will find a way.",
-      icon: "💡",
-      color: "from-brand-orange/20 to-brand-orange/5"
+      title: language === "hi" ? "व्यावहारिक तकनीकी समाधान" : "Practical Engineering & Craft",
+      desc:
+        language === "hi"
+          ? "जटिल और अटकी हुई यांत्रिक समस्याओं को व्यावहारिक समझ से सुलझाना। जब दूसरे हाथ खड़े कर दें, तब हम रास्ता निकालते हैं।"
+          : "Solving structural and mechanical problems with deep practical know-how. If others cannot fix it, we find a way.",
+      Icon: WrenchIcon,
     },
     {
-      title: "Precision Threading",
-      desc: "Master lathe operations to cut internal and external threads (Chhudiya dalna) for custom and heavy-duty machinery.",
-      icon: "⚙️",
-      color: "from-blue-500/10 to-transparent"
+      title: language === "hi" ? "सटीक खराद चूड़ी (चूड़ियाँ डालना)" : "Precision Lathe Threading",
+      desc:
+        language === "hi"
+          ? "खराद मशीन पर अंदरूनी और बाहरी चूड़ी काटना, हाइड्रोलिक पिस्टन व कस्टम बुश की माइक्रो-सटीकता से खराद।"
+          : "Master lathe operations to cut internal and external threads (Chhudiya) for custom agricultural & industrial machinery.",
+      Icon: CogIcon,
     },
     {
-      title: "Tractor Trolley Physics",
-      desc: "Decades of engineering knowledge on trolley load balance, reinforced chassis fabrication, and hydraulic systems.",
-      icon: "🚜",
-      color: "from-emerald-500/10 to-transparent"
+      title: language === "hi" ? "ट्रैक्टर ट्रॉली लोड संतुलन" : "Tractor Trolley Load Physics",
+      desc:
+        language === "hi"
+          ? "दशकों का कृषि ज्ञान—ट्रॉली का वजन संतुलन, मजबूत चेसिस वेल्डिंग, और भारी हाइड्रोलिक जैक सिस्टम।"
+          : "Decades of engineering knowledge on trolley load balance, reinforced chassis welding, and hydraulic jacks.",
+      Icon: TractorIcon,
     },
     {
-      title: "Unbreakable Structures",
-      desc: "Industrial sheds and metal frames fabricated with precision gas cutting and high-penetration structural welding.",
-      icon: "🏗️",
-      color: "from-red-500/10 to-transparent"
-    }
+      title: language === "hi" ? "मजबूत शेड व स्टील स्ट्रक्चर" : "Unbreakable Metal Structures",
+      desc:
+        language === "hi"
+          ? "फैक्ट्री व वेयरहाउस शेड, गैस कटिंग द्वारा मोटी प्लेटों का जोड़ और जीवन भर टिकने वाला पक्का स्ट्रक्चरल निर्माण।"
+          : "Industrial factory sheds and agricultural warehouses fabricated with high-penetration structural welding.",
+      Icon: WarehouseIcon,
+    },
   ];
 
   const milestones = [
-    { year: "2000", title: "The Spark", desc: "Started as a single-operator local welding kiosk in Punjab." },
-    { year: "2008", title: "Lathe Integration", desc: "Installed custom lathe machines to offer precision boring and threading." },
-    { year: "2015", title: "Heavy Industry", desc: "Began fabrication of large-scale industrial sheds and specialized agricultural trolley frames." },
-    { year: "2026", title: "Digital Era", desc: "Serving clients across the region with online tracking and modern designs." }
+    {
+      year: "2000",
+      title: language === "hi" ? "कार्यशाला की शुरुआत" : "The Foundation",
+      desc: language === "hi" ? "जगाधरी (हरियाणा) में एक समर्पित वेल्डिंग वर्कशॉप के रूप में शुरुआत।" : "Started as a dedicated local welding workshop in Jagadhri, Haryana.",
+    },
+    {
+      year: "2008",
+      title: language === "hi" ? "खराद (लेथ) मशीन का आगमन" : "Lathe Machine Integration",
+      desc: language === "hi" ? "सटीक खराद मशीनें स्थापित की गईं ताकि चूड़ी डालने का काम उच्च परिशुद्धता से हो सके।" : "Installed heavy lathe machines to deliver precision boring and threading.",
+    },
+    {
+      year: "2016",
+      title: language === "hi" ? "भारी ट्रॉली व शेड निर्माण" : "Heavy Structural Fabrication",
+      desc: language === "hi" ? "कृषि ट्रॉलियों के बड़े रिपेयर और औद्योगिक शेडों के निर्माण में क्षेत्रीय पहचान बनी।" : "Expanded into large-scale agricultural trolley overhauling and industrial sheds.",
+    },
+    {
+      year: "2026",
+      title: language === "hi" ? "डिजिटल युग में प्रवेश" : "Modern Digital Era",
+      desc: language === "hi" ? "व्हाट्सएप और ऑनलाइन माध्यम से पूरे क्षेत्र के ग्राहकों को त्वरित सेवाएं।" : "Connecting with regional customers with fast estimates and responsive service.",
+    },
   ];
 
   return (
-    <div className="bg-brand-dark min-h-screen pb-24 relative overflow-hidden">
-      {/* Background Glows */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-[radial-gradient(circle_at_50%_0%,rgba(255,95,0,0.15)_0%,transparent_70%)] z-0" />
-      <div className="absolute top-[30%] -right-10 w-[50%] h-[50%] glow-bg blur-[150px] opacity-10 z-0" />
-      <div className="absolute bottom-[10%] -left-10 w-[50%] h-[50%] glow-bg blur-[150px] opacity-10 z-0" />
-
-      {/* Hero Section */}
-      <section className="pt-40 pb-20 relative z-10 text-center">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 md:mt-20">
-          <div className="animate-float inline-block">
-            <span className="py-2 px-6 rounded-full glass text-brand-orange text-xs font-black tracking-[0.3em] uppercase mb-8 border border-brand-orange/30 spark-glow">
-              Our Legacy | Est. 2000
-            </span>
-          </div>
-          <h1 className="text-4xl sm:text-6xl md:text-8xl font-black text-white leading-[0.9] tracking-tighter mb-8 uppercase">
-            THE ART OF <br />
-            <span className="text-gradient">IRON & STEEL.</span>
+    <div className="bg-[#EAEFF6] dark:bg-[#070C17] min-h-screen">
+      <section className="bg-[#0B1324] dark:bg-[#060A13] text-white steel-grid py-10 sm:py-16 lg:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="text-[#38BDF8] font-bold tracking-widest uppercase text-xs block">
+            {language === "hi" ? "हमारी विरासत | 2000 से स्थापित" : "Our Heritage | Est. 2000"}
+          </span>
+          <h1 className="mt-2 font-display text-3xl min-[380px]:text-4xl sm:text-6xl font-bold text-white uppercase tracking-tight leading-tight">
+            {language === "hi" ? "लोहे और स्टील की सच्ची कारीगरी" : "The Art of Steel & Precision"}
           </h1>
-          <p className="max-w-3xl mx-auto text-lg md:text-xl text-gray-400 font-medium leading-relaxed">
-            We don't just melt metal; we shape solutions. Over the last 24 years, Vishwakarma Welding Works has transitioned from a humble local repair shop into Jagadhri’s premier destination for heavy industrial fabrication and precision lathe work.
+          <p className="mt-3 sm:mt-4 max-w-2xl mx-auto text-slate-300 text-xs sm:text-base leading-relaxed">
+            {language === "hi"
+              ? "हम केवल लोहा नहीं जोड़ते, बल्कि हर समस्या का मजबूत और स्थायी समाधान बनाते हैं। पिछले 24 वर्षों से विश्वकर्मा वेल्डिंग वर्क्स जगाधरी में भरोसे का दूसरा नाम है।"
+              : "We don't just weld metal; we forge reliable solutions. Over the last 24 years, Vishwakarma Welding Works has been Jagadhri's trusted destination for heavy fabrication."}
           </p>
         </div>
       </section>
 
-      {/* The Story & Technician Section */}
-      <section className="py-12 sm:py-24 relative z-10 bg-white rounded-[2rem] sm:rounded-[4rem] text-brand-dark">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
-            <div className="lg:w-1/2">
-              <div className="relative rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)]">
-                <img 
-                  src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=2070" 
-                  alt="Industrial workshop and lathe machinery" 
-                  className="w-full h-[250px] sm:h-[400px] lg:h-[550px] object-cover scale-105 hover:scale-100 transition-transform duration-1000"
-                />
-                <div className="absolute inset-0 bg-brand-orange/10 mix-blend-overlay" />
-              </div>
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 space-y-10 sm:space-y-16">
+        <div className="bg-[#F9FBFD] dark:bg-[#10192B] border border-slate-300 dark:border-slate-800 shadow-sm p-4 min-[400px]:p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl">
+          <div className="flex flex-col lg:flex-row items-center gap-6 sm:gap-10">
+            <div className="lg:w-1/2 w-full h-[210px] sm:h-[340px] lg:h-[380px] rounded-xl sm:rounded-2xl overflow-hidden border border-slate-300 dark:border-slate-700">
+              <img
+                src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=2070"
+                alt="Lathe Machine Workshop"
+                className="w-full h-full object-cover"
+              />
             </div>
-            <div className="lg:w-1/2">
-              <span className="text-brand-orange font-black tracking-widest uppercase text-xs">Our Origins</span>
-              <h2 className="text-4xl md:text-6xl font-black leading-[1.1] mt-4 mb-8">IF OTHERS FAIL, <br />WE FORGE.</h2>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed font-medium">
-                Our journey began with a simple belief: **No machinery is beyond saving.** While modern replacement culture encourages throwing away worn-out parts, our master technician leverages traditional restoration techniques combined with custom lathe operations. 
+            <div className="lg:w-1/2 w-full">
+              <span className="text-[#2563EB] dark:text-[#38BDF8] font-bold text-xs uppercase tracking-widest block mb-1.5 sm:mb-2">
+                {language === "hi" ? "हमारा दृष्टिकोण" : "Our Work Philosophy"}
+              </span>
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#0F172A] dark:text-white uppercase mb-3 sm:mb-4 leading-tight">
+                {language === "hi" ? "जहाँ दूसरे मना करें, हम समाधान ढूंढते हैं।" : "When Others Give Up, We Forge Solutions."}
+              </h2>
+              <p className="text-slate-700 dark:text-slate-300 text-xs sm:text-base leading-relaxed mb-3 sm:mb-4">
+                {language === "hi"
+                  ? "आजकल हर कोई पुरानी चीज को फेंकने की बात करता है, लेकिन हमारे मुख्य कारीगर का मानना है कि सही तकनीकी ज्ञान और मेहनत से पुरानी मशीन को नया जैसा और मजबूत बनाया जा सकता है।"
+                  : "Modern culture quickly advises replacing worn-out parts. But our master craftsman believes that with honest engineering and proper reinforcement, damaged machinery can be made stronger than new."}
               </p>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed font-medium">
-                Whether it is cutting flawless internal threading (Chhudiya) for a heavy-duty hydraulic jack, reinforcing a sagging 10-ton agricultural trolley, or designing industrial steel structures from scratch—precision is our signature.
+              <p className="text-slate-700 dark:text-slate-300 text-xs sm:text-base leading-relaxed mb-5 sm:mb-6">
+                {language === "hi"
+                  ? "चाहे 10-टन की कृषि ट्रॉली का झुका हुआ चेसिस सीधा करना हो, या खराद पर ऐसी चूड़ी काटना जो बाजार में कहीं न मिले—सटीकता और मजबूती हमारा वादा है।"
+                  : "Whether it is realigning a heavy tractor trolley chassis or cutting custom lathe threads (Chhudiya), durability and fair pricing are our guarantees."}
               </p>
-              
-              <div className="grid grid-cols-2 gap-8 border-t border-gray-200 pt-8">
+              <div className="grid grid-cols-2 gap-4 sm:gap-6 pt-4 sm:pt-5 border-t border-slate-300 dark:border-slate-700">
                 <div>
-                  <h4 className="text-4xl font-black text-brand-dark">24+</h4>
-                  <p className="text-xs text-gray-500 font-black uppercase tracking-widest mt-1">Years of Fire & Spark</p>
+                  <p className="font-display text-3xl sm:text-4xl font-bold text-[#1D4ED8] dark:text-[#38BDF8]">24+</p>
+                  <p className="text-[11px] sm:text-xs text-slate-700 dark:text-slate-400 font-bold uppercase mt-1">
+                    {language === "hi" ? "वर्षों का अनुभव" : "Years Experience"}
+                  </p>
                 </div>
                 <div>
-                  <h4 className="text-4xl font-black text-brand-dark">12k+</h4>
-                  <p className="text-xs text-gray-500 font-black uppercase tracking-widest mt-1">Repairs Completed Successfully</p>
+                  <p className="font-display text-3xl sm:text-4xl font-bold text-[#1D4ED8] dark:text-[#38BDF8]">12,000+</p>
+                  <p className="text-[11px] sm:text-xs text-slate-700 dark:text-slate-400 font-bold uppercase mt-1">
+                    {language === "hi" ? "सफल मरम्मत कार्य" : "Repairs Completed"}
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
 
-      {/* Bento Grid - Capabilities */}
-      <section className="py-32 relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20">
-            <h2 className="text-brand-orange font-black tracking-[0.2em] uppercase text-sm mb-4">Industrial Pillars</h2>
-            <p className="text-4xl md:text-6xl font-black text-white tracking-tighter">OUR PRECISION <br /><span className="text-gray-700">CAPABILITIES.</span></p>
+        <div>
+          <div className="text-center mb-7 sm:mb-10">
+            <h2 className="font-display text-2xl sm:text-5xl font-bold text-[#0F172A] dark:text-white uppercase">
+              {language === "hi" ? "हमारी कार्यशाला के 4 स्तंभ" : "Our 4 Workshop Pillars"}
+            </h2>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
             {capabilities.map((cap, idx) => (
-              <div 
-                key={idx} 
-                className="glass rounded-[2.5rem] p-10 flex flex-col justify-between group hover:border-brand-orange/50 transition-all duration-500 relative overflow-hidden"
-              >
-                <div className={`absolute inset-0 bg-gradient-to-br ${cap.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-                
-                <div className="relative z-10 flex justify-between items-start mb-12">
-                  <div className="text-5xl">{cap.icon}</div>
-                  <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-brand-orange transition-colors">
-                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                  </div>
+              <div key={idx} className="bg-[#F9FBFD] dark:bg-[#10192B] border border-slate-300 dark:border-slate-800 shadow-sm hover:shadow-lg sm:hover:-translate-y-0.5 hover:border-[#2563EB]/45 transition-all p-5 sm:p-8 rounded-2xl">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#DBEAFE] dark:bg-[#2563EB]/20 text-[#2563EB] dark:text-[#38BDF8] flex items-center justify-center border border-[#2563EB]/25 mb-3.5 sm:mb-4">
+                  <cap.Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
-
-                <div className="relative z-10">
-                  <h3 className="text-2xl font-black text-white mb-4 uppercase tracking-tighter">{cap.title}</h3>
-                  <p className="text-gray-400 font-medium leading-relaxed">{cap.desc}</p>
-                </div>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-white uppercase mb-1.5 sm:mb-2">{cap.title}</h3>
+                <p className="text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">{cap.desc}</p>
               </div>
             ))}
           </div>
         </div>
-      </section>
 
-      {/* Timeline Section */}
-      <section className="py-24 relative z-10 border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20">
-            <span className="text-brand-orange font-black tracking-widest uppercase text-xs">Our Journey</span>
-            <h2 className="text-4xl md:text-6xl font-black text-white mt-4">HISTORICAL TIMELINE</h2>
+        <div className="bg-[#0B1324] dark:bg-[#10192B] border border-slate-800 text-white p-5 sm:p-10 lg:p-12 rounded-2xl sm:rounded-3xl steel-grid shadow-xl">
+          <div className="text-center mb-7 sm:mb-10">
+            <span className="text-[#38BDF8] font-bold text-xs uppercase tracking-widest block mb-1">
+              {language === "hi" ? "हमारा सफर" : "Our Journey"}
+            </span>
+            <h2 className="font-display text-2xl sm:text-4xl font-bold uppercase">
+              {language === "hi" ? "इतिहास की मुख्य कड़ियां" : "Historical Milestones"}
+            </h2>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {milestones.map((milestone, idx) => (
-              <div key={idx} className="glass p-5 sm:p-8 rounded-[2rem] sm:rounded-3xl border-white/5 relative group hover:border-brand-orange/30 transition-colors">
-                <span className="text-5xl font-black text-brand-orange opacity-40 group-hover:opacity-100 transition-opacity block mb-6 italic">
-                  {milestone.year}
-                </span>
-                <h4 className="text-xl font-bold text-white mb-2 uppercase tracking-tighter">{milestone.title}</h4>
-                <p className="text-sm text-gray-500 font-medium leading-relaxed">{milestone.desc}</p>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            {milestones.map((m, idx) => (
+              <div key={idx} className="bg-[#162238] p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-white/10">
+                <span className="font-display text-2xl sm:text-4xl font-bold text-[#38BDF8] block mb-1.5 sm:mb-2">{m.year}</span>
+                <h4 className="text-xs sm:text-base font-bold text-white mb-1 sm:mb-1.5 leading-snug">{m.title}</h4>
+                <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed">{m.desc}</p>
               </div>
             ))}
           </div>
         </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="py-24 relative z-10 text-center">
-        <div className="max-w-4xl mx-auto px-4">
-          <div className="glass p-16 rounded-[3.5rem] border-white/10 relative overflow-hidden spark-glow">
-            <div className="absolute inset-0 bg-brand-orange/5" />
-            <div className="relative z-10">
-              <h2 className="text-4xl md:text-6xl font-black text-white mb-6 uppercase tracking-tighter">HAVE A CHALLENGING <br />REPAIR?</h2>
-              <p className="text-gray-400 font-medium text-lg mb-10 max-w-xl mx-auto leading-relaxed">
-                Connect directly with the expert technician. Send your blueprints, requirements, or photo details of your machinery.
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-                <Link 
-                  href="/contact" 
-                  className="px-10 py-5 bg-brand-orange text-white rounded-2xl font-black text-lg hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(255,95,0,0.4)]"
-                >
-                  Consult The Expert
-                </Link>
-                <Link 
-                  href="/shop" 
-                  className="px-10 py-5 glass text-white rounded-2xl font-black text-lg hover:bg-white/10 transition-colors"
-                >
-                  Browse Shop
-                </Link>
-              </div>
-            </div>
-          </div>
+        <div className="text-center">
+          <Link
+            href="/contact"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-4 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-xl font-bold text-xs sm:text-sm shadow-fire transition-all"
+          >
+            <HammerIcon className="w-4.5 h-4.5 shrink-0" />
+            <span>{language === "hi" ? "कारीगर से सलाह लें या रेट पूछें" : "Consult The Craftsman Directly"}</span>
+            <ArrowRightIcon className="w-4 h-4 shrink-0" />
+          </Link>
         </div>
       </section>
     </div>

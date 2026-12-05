@@ -1,24 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import SparkParticles from "./SparkParticles";
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { ArrowRightIcon, ClockIcon, PhoneIcon, StarIcon, TractorIcon, WhatsAppIcon } from "@/components/Icons";
 
-// Animated Stat Card Component
 function StatCard({ label, targetNum, suffix }: { label: string; targetNum: number; suffix: string }) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(targetNum);
 
   useEffect(() => {
     let start = 0;
     const end = targetNum;
-    if (start === end) return;
-
-    // Animate over 2 seconds (120 frames at 60fps)
-    const duration = 2000;
-    const frameRate = 1000 / 60; // ~16ms
-    const totalFrames = duration / frameRate;
-    const increment = end / totalFrames;
+    const duration = 900;
+    const stepMs = 30;
+    const increment = end / (duration / stepMs);
 
     const timer = setInterval(() => {
       start += increment;
@@ -28,87 +23,108 @@ function StatCard({ label, targetNum, suffix }: { label: string; targetNum: numb
       } else {
         setCount(Math.floor(start));
       }
-    }, frameRate);
+    }, stepMs);
 
     return () => clearInterval(timer);
   }, [targetNum]);
 
   return (
-    <div className="glass p-4 sm:p-6 rounded-2xl border border-white/5 group hover:border-amber-500/50 hover:-translate-y-1.5 transition-all duration-500 shadow-md">
-      <p className="text-3xl sm:text-4xl font-black text-white mb-1 group-hover:text-amber-500 transition-colors">
-        {count}{suffix}
+    <div className="rounded-xl border border-white/15 bg-[#162238]/85 p-4 backdrop-blur-md">
+      <p className="font-display text-3xl sm:text-4xl font-bold text-[#38BDF8] leading-none">
+        {count}
+        {suffix}
       </p>
-      <p className="text-[9px] sm:text-[10px] text-gray-500 uppercase font-black tracking-widest">{label}</p>
+      <p className="mt-1.5 text-xs font-medium text-slate-300">{label}</p>
     </div>
   );
 }
 
 export default function Hero() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const phone = "919992645473";
+  const whatsappMsg = encodeURIComponent(
+    language === "hi"
+      ? "नमस्ते! मुझे अपने पार्ट की फोटो भेजनी है, रेट बताइए।"
+      : "Hello! I want to share photos of my part and get a price estimate."
+  );
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-brand-dark">
-      {/* Background Glows - Fixed to Viewport Top */}
-      <div className="absolute inset-0 z-0">
-        <SparkParticles />
-        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_0%,rgba(255,95,0,0.15)_0%,transparent_70%)]" />
-        <div className="absolute -top-[10%] -left-[10%] w-[60%] h-[60%] glow-bg blur-[120px] rounded-full opacity-30" />
-        <div className="absolute -top-[10%] -right-[10%] w-[60%] h-[60%] glow-bg blur-[120px] rounded-full opacity-20" />
-        
-        {/* Abstract Grid Overlay */}
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20" />
-      </div>
+    <section className="relative overflow-hidden bg-[#0B1324] dark:bg-[#060A13] text-white steel-grid">
+      <img
+        src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=2070&auto=format&fit=crop"
+        alt={t("hero.card.title")}
+        className="absolute inset-0 h-full w-full object-cover opacity-35"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0B1324]/95 via-[#0B1324]/88 to-[#0B1324]/95 md:bg-gradient-to-r md:from-[#0B1324] md:via-[#0B1324]/90 md:to-[#0B1324]/45 dark:from-[#060A13]/95 dark:via-[#060A13]/88 dark:to-[#060A13]/95 dark:md:bg-gradient-to-r dark:md:from-[#060A13] dark:md:via-[#060A13]/90 dark:md:to-[#060A13]/45" />
 
-      {/* Content - Pushed down to clear Navbar */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-32 md:mt-40">
-        <div className="animate-float">
-          <span className="inline-block py-2 px-6 rounded-full glass text-amber-500 text-xs font-black tracking-[0.3em] uppercase mb-8 border border-amber-500/30 spark-glow">
-            {t("hero.est")}
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16 md:py-24">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/30 bg-[#2563EB]/15 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-sky-100 backdrop-blur-sm max-w-full leading-snug">
+          <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#10B981]" />
+          <span>{t("hero.badge")}</span>
+        </span>
+
+        <h1 className="mt-4 sm:mt-6 max-w-3xl font-display text-[2rem] min-[380px]:text-4xl sm:text-6xl md:text-7xl font-bold uppercase tracking-tight leading-[1.06]">
+          {language === "hi" ? "लोहे का पक्का काम।" : "UNBREAKABLE WELDING"}
+          <br />
+          <span className="text-[#38BDF8]">
+            {language === "hi" ? "खराद का सच्चा हुनर।" : "& PRECISION LATHE."}
           </span>
-        </div>
-        
-        <h1 className="text-4xl min-[360px]:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-white leading-[0.9] tracking-tighter mb-8 uppercase">
-          {t("hero.title1")} <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-500 to-brand-orange">{t("hero.title2")}</span>
         </h1>
-        
-        <p className="max-w-2xl mx-auto text-lg md:text-xl text-gray-400 font-medium leading-relaxed mb-12">
+
+        <p className="mt-3 sm:mt-4 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
           {t("hero.desc")}
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-          <Link 
-            href="/services" 
-            className="group relative px-10 py-5 bg-brand-orange text-white rounded-2xl font-black text-lg overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(255,95,0,0.4)]"
+        <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-200 font-medium">
+          <span className="flex items-center gap-1.5">
+            <StarIcon className="h-4 w-4 text-[#38BDF8] shrink-0" />
+            <span>4.9/5 (800+ {language === "hi" ? "ग्राहक" : "customers"})</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <TractorIcon className="h-4 w-4 text-slate-300 shrink-0" />
+            <span>5,000+ {language === "hi" ? "ट्रॉली रिपेयर" : "trolley repairs"}</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <ClockIcon className="h-4 w-4 text-[#34D399] shrink-0" />
+            <span>{language === "hi" ? "सेम-डे डिलीवरी" : "Same-day service"}</span>
+          </span>
+        </div>
+
+        <div className="mt-6 sm:mt-8 grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
+          <a
+            href={`https://wa.me/${phone}?text=${whatsappMsg}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#059669] hover:bg-[#047857] px-5 sm:px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#059669]/25 transition-all"
           >
-            <span className="relative z-10 flex items-center gap-2">
-              {t("hero.btn.services")}
-              <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </span>
-            <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-          </Link>
-          
-          <Link 
-            href="/shop" 
-            className="px-10 py-5 glass text-white rounded-2xl font-black text-lg hover:bg-white/10 transition-all border-white/10"
+            <WhatsAppIcon className="h-5 w-5 shrink-0" />
+            <span>{t("hero.btn.whatsapp")}</span>
+          </a>
+
+          <a
+            href={`tel:+${phone}`}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] px-3.5 sm:px-6 py-3.5 text-xs sm:text-sm font-bold text-white shadow-fire transition-all"
           >
-            {t("hero.btn.shop")}
+            <PhoneIcon className="h-4 w-4 sm:h-4.5 sm:w-4.5 shrink-0" />
+            <span>{t("hero.btn.call")}</span>
+          </a>
+
+          <Link
+            href="/services"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 px-3.5 sm:px-6 py-3.5 text-xs sm:text-sm font-bold text-white transition-all"
+          >
+            <span>{t("hero.btn.services")}</span>
+            <ArrowRightIcon className="h-4 w-4 shrink-0" />
           </Link>
         </div>
 
-        {/* Floating Stats with count-up animations */}
-        <div className="mt-24 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto">
+        <div className="mt-8 sm:mt-12 grid max-w-3xl grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-4">
           <StatCard label={t("hero.stat.exp")} targetNum={24} suffix="+" />
           <StatCard label={t("hero.stat.repairs")} targetNum={12} suffix="k+" />
           <StatCard label={t("hero.stat.products")} targetNum={500} suffix="+" />
           <StatCard label={t("hero.stat.trust")} targetNum={100} suffix="%" />
         </div>
       </div>
-      
-      {/* Decorative Spark Lines */}
-      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-brand-orange/50 to-transparent" />
     </section>
   );
 }

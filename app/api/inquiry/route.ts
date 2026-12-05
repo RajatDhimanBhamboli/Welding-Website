@@ -8,7 +8,8 @@ export async function POST(request: Request) {
     const body = await request.json();
     const inquiry = await Inquiry.create(body);
     return NextResponse.json({ success: true, data: inquiry }, { status: 201 });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Error creating inquiry";
+    return NextResponse.json({ success: false, error: message }, { status: 400 });
   }
 }

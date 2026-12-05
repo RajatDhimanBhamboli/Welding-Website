@@ -23,19 +23,23 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [cart, setCart] = useState<CartItem[]>([]);
-
-  // Load cart from localStorage on mount
-  useEffect(() => {
-    const savedCart = localStorage.getItem('welding-cart');
-    if (savedCart) {
-      setCart(JSON.parse(savedCart));
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const savedCart = localStorage.getItem('welding-cart');
+      return savedCart ? JSON.parse(savedCart) : [];
+    } catch {
+      return [];
     }
-  }, []);
+  });
 
   // Save cart to localStorage on change
   useEffect(() => {
-    localStorage.setItem('welding-cart', JSON.stringify(cart));
+    try {
+      localStorage.setItem('welding-cart', JSON.stringify(cart));
+    } catch {
+      // Ignore write errors
+    }
   }, [cart]);
 
   const addToCart = (product: Omit<CartItem, 'quantity'>) => {
